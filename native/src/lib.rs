@@ -3,6 +3,7 @@
 
 #![forbid(unsafe_code)]
 #![deny(warnings)]
+#![allow(clippy::should_implement_trait, clippy::needless_range_loop)]
 
 use std::collections::BTreeMap;
 

@@ -19,7 +19,7 @@ import re
 import sys
 from fractions import Fraction
 from pathlib import Path
-from typing import Dict, List, Tuple
+from typing import Dict, List
 
 
 def strip_lean_comments_and_strings(src: str) -> str:
@@ -90,13 +90,13 @@ def exact_det_fraction(mat: List[List[Fraction]]) -> Fraction:
     return det
 
 
-def hn_char_obc(r: Fraction, l: Fraction, lam: Fraction, n: int) -> Fraction:
+def hn_char_obc(r: Fraction, left: Fraction, lam: Fraction, n: int) -> Fraction:
     if n == 0:
         return Fraction(1)
     if n == 1:
         return lam
     a, b = Fraction(1), lam
-    rl2 = (r * r) * (l * l)
+    rl2 = (r * r) * (left * left)
     for _ in range(2, n + 1):
         a, b = b, lam * b - rl2 * a
     return b
@@ -111,30 +111,30 @@ def verify_pillar1_hatano_nelson() -> Dict[str, object]:
         (Fraction(3), Fraction(2), Fraction(4), Fraction(9), Fraction(-6)),
     ]
     for n in range(3, 10):
-        for r, l, er, el, lam in cases:
+        for r, left, er, el, lam in cases:
             M = [[Fraction(0)] * n for _ in range(n)]
             for i in range(n):
                 M[i][i] = lam
                 if i + 1 < n:
                     M[i][i + 1] = -(r * r)
-                    M[i + 1][i] = -(l * l)
+                    M[i + 1][i] = -(left * left)
             M[n - 1][0] -= er
             M[0][n - 1] -= el
             d_exact = exact_det_fraction(M)
             d_formula = (
-                hn_char_obc(r, l, lam, n)
+                hn_char_obc(r, left, lam, n)
                 - er * (r ** (2 * (n - 1)))
-                - el * (l ** (2 * (n - 1)))
-                - er * el * hn_char_obc(r, l, lam, n - 2)
+                - el * (left ** (2 * (n - 1)))
+                - er * el * hn_char_obc(r, left, lam, n - 2)
             )
             assert d_exact == d_formula, f"Pillar I mismatch at N={n}: {d_exact} != {d_formula}"
             checked += 1
     # Verify exact exponential zero-mode threshold for N = 2m (m=1..5)
     for m in range(1, 6):
-        r, l = Fraction(3), Fraction(1)
+        r, left = Fraction(3), Fraction(1)
         n = 2 * m
-        eps_crit = ((-1) ** m) * (l ** (2 * m)) / (r ** (2 * m - 2))
-        val = hn_char_obc(r, l, Fraction(0), n) - eps_crit * (r ** (2 * (n - 1)))
+        eps_crit = ((-1) ** m) * (left ** (2 * m)) / (r ** (2 * m - 2))
+        val = hn_char_obc(r, left, Fraction(0), n) - eps_crit * (r ** (2 * (n - 1)))
         assert val == 0, f"Corner zero-mode failed at m={m}: {val}"
         checked += 1
     return {"exact_determinant_cases": checked, "status": "PASS"}
@@ -148,7 +148,7 @@ def verify_pillar2_ep_petermann() -> Dict[str, object]:
             # Exact rational vectors v_R[j] = w^j, v_L[j] = w^(n-1-j)
             vR = [w**j for j in range(n)]
             vL = [w ** (n - 1 - j) for j in range(n)]
-            ip = sum(a * b for a, b in zip(vL, vR))
+            ip = sum(a * b for a, b in zip(vL, vR, strict=True))
             assert ip == n * (w ** (n - 1))
             nR2 = sum(x * x for x in vR)
             nL2 = sum(x * x for x in vL)

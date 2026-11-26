@@ -10,6 +10,6 @@
 - **Hilbert-Space Fragmentation (Shattering):** Exponential breakdown of a symmetry sector into dynamically disconnected Krylov subspaces induced by kinetic constraints (here charge + dipole conservation).
 - **Non-Hermitian Skin Effect (NHSE):** Macroscopic exponential accumulation of open-boundary eigenstates at system edges, accompanied by extreme sensitivity of OBC spectra to tiny corner perturbations.
 - **Petermann Excess-Noise Factor ($K_n$):** Non-orthogonality noise amplification factor $K_n = \|L\|_2^2 \|R\|_2^2 / |\langle L, R\rangle|^2 \ge 1$ diverging as $\varepsilon^{(1-n)/n}$ near an $\mathrm{EP}_n$.
-- **Plastic Constant ($\rho$):** Unique real root $\rho \approx 1.324717957244746$ of $\rho^3 = \rho + 1$; its square $\rho^2 \approx 1.7548776662466927$ governs the exact asymptotic growth of 4-site dipole-conserving frozen scars.
+- **Plastic Constant ($\rho$):** Unique real root $\rho \approx 1.324717957244746$ of $\rho^3 = \rho + 1$; its square $\rho^2 \approx 1.7548776662466927$ is the growth rate of the 4-site dipole-conserving frozen-string count (a paper-level statement; not formalized in Lean).
 - **$\mathcal{PT}$ Symmetry & Pseudo-Hermiticity:** Invariance under combined parity and time reversal, equivalent in the unbroken phase to existence of a positive-definite Hermitian metric $\eta$ satisfying $\eta H = H^\dagger \eta$.
 - **Temperley–Lieb Algebra ($\mathrm{TL}_3$):** 5-dimensional planar diagram algebra over $\mathbb{Z}[A,A^{-1}]$ whose Markov closure computes the Kauffman bracket and Jones polynomial of closed 3-braids.

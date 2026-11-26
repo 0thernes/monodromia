@@ -9,7 +9,7 @@ flowchart TD
     PILLARS["6 Pillar Proof Modules + NonVacuity + AdversarialTests"]
     CHAL["Challenge.lean / PalomarChallenge.lean"]
     SOL["Solution.lean / PalomarSolution.lean"]
-    KERNELS["6 Independent Kernels: lean, leanchecker-paranoid, lean4lean, nanoda_bin, con-leche, con-ron"]
+    KERNELS["6 checker runs: Lean kernel (default, paranoid), lean4lean, nanoda, con-leche, con-ron"]
     SPEC --> PILLARS --> SOL --> KERNELS
     SPEC --> CHAL --> KERNELS
   end

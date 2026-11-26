@@ -6,22 +6,25 @@ release_version: "1.0.0"
 project:
   name: "MONODROMIA: Non-Hermitian Spectral Knots, Higher-Order Exceptional-Point Monodromy, Generalized Brillouin Zone Collapse, Non-Reciprocal Chase-and-Run Matter, and Fragmented Dipole Quantum Scars"
   description: >-
-    Zero-Mathlib Lean 4.35.0 formalization of 98 audited declarations across six
-    interconnected non-Hermitian and topological open-problem frontiers (CM-018, FLD-060,
-    GEOM-038, GEOM-039, GEOM-046, CM-043, CM-045, QM-017): universal arbitrary-N
-    Hatano-Nelson imaginary-gauge similarity and exponential corner-perturbation catastrophe;
-    arbitrary-order EP_n Jordan defectiveness, Puiseux eigenvectors, and exact all-order
-    Petermann-sensitivity SNR cancellation (< 1, strictly decreasing in n); 2-band
-    hopping-range zero-knot obstruction at R=1; the infinite Gerono-Turk's-Head spectral
-    knot and Borromean link family (H_Ger^(p)) with universal band gap sqrt(3), uniform
-    half-plane discriminant barrier Re(Delta) <= -783/4 < 0 (zero discriminant winding),
-    pairwise-distinct Lucas knot determinant tower L_{2p}-2, Fox-Milnor 5-adic non-sliceness
-    for all even p, TL_3 Kauffman-Jones polynomials, and Fox trapezoidal proofs; non-reciprocal
-    CEP Jordan defectiveness, chiral quadrature time crystals, and non-variational curl;
-    PT-symmetric dimer metric positivity, EP_2 degeneration, and arbitrary-dimension
-    pseudo-Hermitian reality; and 4-site dipole-conserving non-Hermitian quantum scars obeying
-    the exact delayed-Tribonacci Plastic-constant-squared (rho^2) recurrence with unconditional
-    skin-effect immunity.
+    Zero-Mathlib Lean 4.35.0 proofs of 98 audited declarations: integer, Gaussian-integer
+    and Laurent-polynomial identities and inequalities for six known models. (I) Hatano-Nelson
+    chain: imaginary-gauge intertwining for all N, zero-energy values, the dual-corner
+    determinant formula for N = 3, 4, and a cleared-denominator corner identity. (II)
+    Corner-perturbed Jordan block: eigenvector identities <L,R>^2 = n^2 q^(n-1),
+    |L|^2 |R|^2 = S_n(q)^2 and inequalities on S_n(q); the Petermann SNR ratio is formed on
+    paper. (III) Lemniscate (Turk's-head) 3-strand braid family: the arithmetic step
+    2m+1 <= 2R iff m+1 <= R, an integer inequality behind the paper's discriminant barrier,
+    the reduced Burau braid relation, Lucas trace and determinant identities for
+    [[2,1],[1,1]]^p, non-squareness of L_{4m}-2, TL_3 closure brackets of fixed braid words,
+    and trapezoidality of two hard-coded coefficient lists. (IV) Non-reciprocal 2x2 system:
+    discriminant sign, nilpotency at zero discriminant, and a pointwise field identity.
+    (V) PT dimer: intertwining metric and its positivity over Z[i]. (VI) 4-site dipole gate:
+    charge and dipole conservation, a recurrence matching the frozen-string count for L <= 6,
+    a cubic factorization over Int, and 2Z(L) < Z(L+4). The identification with Bloch
+    Hamiltonians, knot invariants, sliceness, winding numbers, Petermann SNR, metrics and
+    growth rates is argued on paper, not formalized. The related atlas problems (CM-018,
+    FLD-060, GEOM-038, GEOM-039, GEOM-046, CM-043, CM-045, QM-017) remain open; these results
+    are not partial cases of them.
   authors:
     - name: "Alexander S. Donahue"
       orcid: "0009-0006-8168-9648"
@@ -65,12 +68,14 @@ related_formalizations: []
 
 status:
   scope: >-
-    Complete zero-Mathlib Lean 4.35.0 formalization of all 6 theorem pillars, 7 non-vacuity
+    Zero-Mathlib Lean 4.35.0 proofs of the algebraic core of the 6 pillars, 7 non-vacuity
     witnesses, 7 adversarial false-variant refutations, and 9 Palomar comparator targets
-    (98 audited declarations total). Not formalized inside Lean: floating-point QR eigensolvers,
-    2D PDE numerical integration, and open global conjectures (many-body 3D non-Hermitian
-    classification CM-018, general Jones unknot detection GEOM-039, general Fox trapezoidal
-    conjecture GEOM-046, general Fox slice-ribbon GEOM-038, general ETH proof QM-017).
+    (98 audited declarations total). Not formalized inside Lean: the identification of these
+    identities with Bloch Hamiltonians, knot determinants, sliceness, Alexander and Jones
+    polynomials, winding numbers, Petermann SNR, pseudo-Hermitian metrics, the frozen-state
+    count for all L and the rho^2 growth rate; floating-point QR eigensolvers; 2D PDE
+    numerical integration; and the open atlas problems. Known issues (a vacuous rho conjunct
+    in T6, scalar-only PT conjuncts in T5) are listed in ERRATA.md.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -133,21 +138,26 @@ automation:
         - "Gemini (Antigravity)"
       framework: "Antigravity"
       notes: >-
-        Assisted with Lean 4.35.0 formalization, algebraic discovery of the Gerono-Turk's-Head
-        spectral knot family and Plastic-squared dipole scar recurrence, multi-language Rust/Node/Python
+        Assisted with Lean 4.35.0 formalization, derivation of the companion-matrix realization of
+        the known lemniscate braid family (Bode et al. 2017; determinants in OEIS A004146) and of the
+        dipole frozen-string recurrence (sequence in OEIS A164394), multi-language Rust/Node/Python
         differential engines, WebGL2 observatory, and AMS-LaTeX manuscript preparation under human direction.
 
 fidelity:
   divergences: >-
     Continuous-angle trigonometric evaluations (cos(2pk), sin(u)), floating-point finite-chain QR
     eigenvalues, and 2D non-reciprocal PDE trajectories are verified differentially across Rust,
-    Node.js, and exact Python Fraction/Decimal scripts, while Lean 4.35.0 certifies the exact
-    cleared-denominator polynomial, rational, Laurent, Burau, Temperley-Lieb, matrix, and DFA
-    theorems over arbitrary parameters with zero Mathlib.
+    Node.js, and exact Python Fraction/Decimal scripts, while Lean 4.35.0 checks the exact
+    cleared-denominator integer, Gaussian-integer, Laurent, Burau, Temperley-Lieb, matrix and
+    recurrence statements with zero Mathlib. Several named results (2-band zero-knot obstruction,
+    zero discriminant winding, non-sliceness, trapezoidality of Alexander polynomials, Petermann
+    SNR, pseudo-Hermitian reality and metric impossibility, Theta(rho^(2L)) growth) are paper-level;
+    Lean checks only their arithmetic core.
 
 review:
   status: "self-assessed"
   notes: >-
-    Not externally peer-reviewed. Machine-checked locally and in Ubuntu CI across all 6 independent
-    Lean 4.35.0 proof kernels (lean, leanchecker-paranoid, lean4lean, nanoda_bin, con-leche --verified,
-    con-ron --verified) via lake comparator --config comparator.json --paranoid.
+    Not externally peer-reviewed. Machine-checked locally and in Ubuntu CI by six checker runs of
+    lake comparator --config comparator.json --paranoid (the Lean kernel in default and paranoid
+    modes, lean4lean, nanoda, con-leche, con-ron). An independent statement audit (2026-11-26) is
+    logged at https://github.com/0thernes/0thernes-research-archive/blob/main/docs/reviews/2026-11-26-statement-audit.md .

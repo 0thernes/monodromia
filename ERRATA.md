@@ -30,6 +30,7 @@ An independent statement audit of the pinned commit `153792bdaee2b01f9a56afbcb60
 ### Release metadata not changed in this pass
 
 - **Where:** `CITATION.cff` (`title`, `abstract`). **What:** The abstract describes "5-adic Fox-Milnor non-sliceness", "Petermann cancellation" and "six independent kernels" without the restrictions above. `CITATION.cff` is covered by `MANIFEST.sha256`, so it is left unchanged here to keep the checksum check valid. **Correction:** read it with the scope given in `CLAIMS.md`; the wording will be corrected with the next manifest regeneration.
+  - **Corrected later on 2026-11-26:** the `abstract` now states what the Lean code proves and how the kernels cover it; `MANIFEST.sha256` was regenerated with `scripts/make_manifest.py`. The `title` keeps the released paper's title, which is listed above as an erratum.
 
 ### Known issues in the formal code (not yet fixed)
 

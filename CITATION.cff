@@ -25,11 +25,13 @@ keywords:
   - fox-milnor
   - lean4
 abstract: >-
-  MONODROMIA unifies six non-Hermitian and topological mathematical-physics pillars
-  (Hatano-Nelson GBZ collapse, arbitrary-order EP_n Petermann cancellation, the infinite
-  zero-winding Gerono-Turk's-Head spectral knot family with Lucas determinant tower and
-  5-adic Fox-Milnor non-sliceness, anti-Newtonian critical exceptional points, PT-symmetric
-  intertwining metric collapse, and Plastic-squared dipole scars) with 98 machine-checked
-  zero-Mathlib Lean 4.35.0 declarations audited across six independent kernels, a safe
-  Rust differential oracle, an exact Python Fraction falsifier, pre-registered 20-seed
-  statistics, and a live 3D WebGL2 + 48 kHz AudioWorklet observatory.
+  MONODROMIA studies six non-Hermitian and knot models: the Hatano-Nelson chain,
+  Jordan-block exceptional points, a Gerono-lemniscate braid family, non-reciprocal
+  critical points, a PT-symmetric dimer and a dipole-conserving gate. Its 98 zero-Mathlib
+  Lean 4.35.0 declarations prove integer and Laurent-polynomial identities about these
+  models; the Lean kernel checks all of them, and the 9 comparator targets and their
+  dependency closure were also accepted by six kernel runs (five implementations). The
+  topological and physical readings (spectral knots, non-sliceness, metric collapse,
+  Petermann behaviour) are argued in the paper, not in Lean. A safe Rust oracle, an exact
+  Python Fraction falsifier, pre-registered 20-seed statistics and a WebGL2 and audio
+  observatory accompany the proofs. Not peer reviewed.

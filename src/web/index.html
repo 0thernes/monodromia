@@ -1,0 +1,66 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<!-- Copyright (c) 2026 Alexander S. Donahue -->
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MONODROMIA — Non-Hermitian Spectral Knots, EP_n Monodromy & Anti-Newtonian Matter Observatory</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-viewport">Skip to interactive observatory</a>
+  <header class="topbar" role="banner">
+    <div class="brand">
+      <span class="logo-dot" aria-hidden="true"></span>
+      <div>
+        <h1>MONODROMIA <span class="badge">v1.0.0 · 6-Kernel Lean 4.35.0</span></h1>
+        <p class="subtitle">Non-Hermitian Spectral Knots · Higher-Order EP<sub>n</sub> Monodromy · GBZ Skin Collapse · Anti-Newtonian CEP Matter · Plastic<sup>2</sup> Dipole Scars</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button id="btn-audio" class="btn btn-audio" aria-pressed="false" title="Toggle 48 kHz AudioWorklet spectral sonification (M)">Audio: OFF</button>
+      <button id="btn-pause" class="btn" aria-pressed="false" title="Pause or resume simulation (Space)">Pause</button>
+      <button id="btn-reset" class="btn" title="Reset view & fields (R)">Reset</button>
+      <a class="btn btn-link" href="./blueprint/index.html">Lean Blueprint</a>
+      <a class="btn btn-link" href="https://github.com/0thernes/monodromia" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </div>
+  </header>
+
+  <nav class="mode-tabs" role="tablist" aria-label="Observatory scientific modes">
+    <button role="tab" id="tab-knots" aria-selected="true" data-mode="knots" class="tab active">1 · 3D Spectral Knots</button>
+    <button role="tab" id="tab-gbz" aria-selected="false" data-mode="gbz" class="tab">2 · GBZ &amp; Bipolar Skin</button>
+    <button role="tab" id="tab-ep" aria-selected="false" data-mode="ep" class="tab">3 · EP<sub>n</sub> Monodromy &amp; Petermann</button>
+    <button role="tab" id="tab-cep" aria-selected="false" data-mode="cep" class="tab">4 · Anti-Newtonian Chase PDE</button>
+    <button role="tab" id="tab-scars" aria-selected="false" data-mode="scars" class="tab">5 · Plastic<sup>2</sup> Dipole Scars</button>
+  </nav>
+
+  <main id="main-viewport" class="workspace">
+    <section class="stage-wrap" aria-label="Interactive visualization stage">
+      <canvas id="gl-canvas" width="960" height="620" aria-label="3D WebGL2 Non-Hermitian Spectral Observatory"></canvas>
+      <canvas id="overlay-canvas" width="960" height="620" aria-hidden="true"></canvas>
+      <div id="stage-hud" class="hud" aria-live="polite"></div>
+    </section>
+
+    <aside class="panel" aria-label="Experiment controls and live mathematical telemetry">
+      <div id="controls-container" class="controls-box"></div>
+      <div class="telemetry-box">
+        <h2>Verified Algebraic Telemetry</h2>
+        <dl id="telemetry-list" class="telemetry-grid"></dl>
+      </div>
+      <div class="theorem-box">
+        <h2>Linked 6-Kernel Lean 4 Theorem</h2>
+        <div id="theorem-card" class="theorem-card"></div>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="statusbar" role="contentinfo">
+    <span>Author: Alexander Stephen Donahue (Independent Researcher · ORCID 0009-0006-8168-9648)</span>
+    <span>Keys: 1–5 Switch Mode · Drag Orbit 3D · Space Pause · M Audio · R Reset</span>
+    <span id="fps-readout">60 Hz</span>
+  </footer>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+MONODROMIA (v1.0.0)
+Copyright (c) 2026 Alexander Stephen Donahue (Independent Researcher, Spokane, WA, USA)
+ORCID: 0009-0006-8168-9648 · https://github.com/0thernes/monodromia
+
+Runtime & Third-Party Dependency Disclosure:
+- Node.js Engine, Server, Tests & WebGL2/AudioWorklet Observatory (`src/`, `server.mjs`, `test/`, `examples/`):
+  ZERO external runtime or development npm packages (uses built-in Node.js >=20 and browser WebGL2/WebAudio APIs only).
+- Native Rust Exact & Spectral Oracle (`native/`):
+  ZERO external crates (`#![forbid(unsafe_code)]`, pure Rust standard library `std` only).
+- Python Exact Falsifier, Figure Generator & Citation Auditor (`scripts/*.py`):
+  ZERO external PyPI packages (Python 3.13 standard library only).
+- Lean 4 Formal Proof Suite (`lean/`):
+  ZERO Mathlib dependency; pure Lean 4.35.0 standard library only.
+
+External Build & Verification Toolchains (not redistributed in source):
+- Lean 4 (v4.35.0), Apache-2.0 — https://github.com/leanprover/lean4
+- Independent Lean kernel checkers (leanchecker, lean4lean, nanoda_bin, con-leche, con-ron, lake comparator)
+- Rust & Cargo (1.94+), MIT/Apache-2.0 — https://www.rust-lang.org
+- Node.js (20+/22+/25+), MIT — https://nodejs.org
+- Python (3.13+), PSF-2.0 — https://www.python.org
+- Tectonic Typesetting Engine, MIT — https://tectonic-typesetting.github.io
+- Build Standard v1.2.0 audit scripts (`scripts/Audit-Repo.ps1`, `scripts/audit-repo.sh`, `scripts/audit-checks.tsv`)

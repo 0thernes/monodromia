@@ -1,0 +1,15 @@
+name	color	description
+bug	d73a4a	Reproducible defect in code, proofs, or build tooling
+error	b60205	Mathematical, formal, or factual error requiring immediate correction
+issue	fbca04	General problem, workflow friction, or UX defect
+problem	e99695	Structural or architectural problem spanning multiple modules
+concern	f9d0c4	Potential risk, edge-case instability, or maintainability worry
+dilemma	c2e0c6	Trade-off between competing design, verification, or scope goals
+conflict	d93f0b	Contradiction between code, Lean specification, manuscript, or docs
+gap	0e8a16	Missing test, theorem bridge, check, or documentation artifact
+hole	5319e7	Security, soundness, or verification coverage hole
+blindspot	1d76db	Unexamined assumption, hidden precondition, or threat to validity
+lean4	38bdf8	Lean 4.35.0 formal proof suite and multi-kernel audit
+rust	f472b6	Safe native Rust differential oracle
+manuscript	6366f1	AMS-LaTeX preprint, figures, and bibliography
+observatory	34d399	3D WebGL2 & 48 kHz AudioWorklet observatory

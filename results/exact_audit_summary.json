@@ -1,0 +1,38 @@
+{
+  "pillar1_hatano_nelson": {
+    "exact_determinant_cases": 33,
+    "status": "PASS"
+  },
+  "pillar2_ep_petermann": {
+    "exact_rational_cases": 44,
+    "status": "PASS"
+  },
+  "pillar3_spectral_knots": {
+    "gerono_re_delta_sup": "-783/4",
+    "lucas_dets_p1_to_p8": [
+      1,
+      5,
+      16,
+      45,
+      121,
+      320,
+      841,
+      2205
+    ],
+    "status": "PASS"
+  },
+  "pillar4_5_cep_pt": {
+    "cep_and_pt_checks": 7,
+    "status": "PASS"
+  },
+  "pillar6_dipole_scars": {
+    "exact_exhaustion_max_L": 14,
+    "z10": 400,
+    "z14": 3794,
+    "status": "PASS"
+  },
+  "lean_forbidden_token_audit": {
+    "audited_sorry_free_lean_files": 14,
+    "status": "PASS"
+  }
+}

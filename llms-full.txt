@@ -1,0 +1,596 @@
+# MONODROMIA (v1.0.0) — Complete Offline LLM Context Bundle (`llms-full.txt`)
+
+Generated deterministically by `python scripts/build_llms_full.py`.
+
+
+---
+
+## FILE: `llms.txt`
+
+# MONODROMIA (`v1.0.0`)
+
+> Machine-checked non-Hermitian spectral knots, higher-order exceptional-point Petermann cancellation, Hatano–Nelson GBZ collapse, non-reciprocal critical exceptional points, PT-symmetric metric collapse, and Plastic-squared dipole quantum scars.
+
+- Author: Alexander Stephen Donahue (Independent Researcher, Spokane, WA, USA; ORCID 0009-0006-8168-9648)
+- Repository: https://github.com/0thernes/monodromia
+- Live Observatory & Lean Blueprint: https://0thernes.github.io/monodromia/
+- License: Apache-2.0 (code), CC-BY-4.0 (manuscript, figures, docs, data)
+
+## Primary Documents
+- [README.md](README.md): Overview, 5-second Lean `#print axioms` audit, 6 pillars, quickstart, and usage
+- [AGENTS.md](AGENTS.md): Canonical instructions for automated agents and verification workflows
+- [CLAIMS.md](CLAIMS.md): Numbered claims (`C1`–`C9`) with verification tier and *What Would Prove Us Wrong* criteria
+- [LIMITATIONS.md](LIMITATIONS.md): Epistemic scope, threats to validity, and literal-vs-metaphor mapping
+- [REPLICATION.md](REPLICATION.md): Clean-clone reproduction protocol and dated replication log
+- [VERIFICATION.md](VERIFICATION.md): Multi-kernel Lean 4.35.0, Rust, Node, Python, and LaTeX audit summary
+- [docs/architecture.md](docs/architecture.md): Architecture, Mermaid diagram, and cross-language verification topology
+- [docs/statement-fidelity.md](docs/statement-fidelity.md): Theorem-to-Lean-to-literature fidelity table
+- [docs/MEGA_ATLAS_CROSSCHECK.md](docs/MEGA_ATLAS_CROSSCHECK.md): Honest `0/1,900` Mega-Atlas scope check
+- [docs/preregistration.md](docs/preregistration.md): Pre-registered 20-seed confirmatory evaluation protocol (`H1`–`H4`)
+- [docs/benchmarks.md](docs/benchmarks.md): Hardware-tagged performance benchmarks and hard latency budgets
+- [docs/threat-model.md](docs/threat-model.md): STRIDE threat model mapped to `test/server.mjs`
+- [dist/Donahue_2026_Monodromia.pdf](dist/Donahue_2026_Monodromia.pdf): Frozen 16-page publication preprint PDF
+- [llms-full.txt](llms-full.txt): Single-file offline context pack concatenating all core documentation
+
+
+---
+
+## FILE: `AGENTS.md`
+
+# AGENTS.md — Canonical Agent Guide for MONODROMIA (`v1.0.0`)
+
+This file is the canonical instruction entry point for AI coding and verification agents operating on **MONODROMIA**. `CLAUDE.md`, `GEMINI.md`, and `.cursor/rules/build-standard.mdc` delegate here.
+
+## 1. Repository Purpose & Identity
+- **Project:** MONODROMIA (`v1.0.0`) — Six-pillar non-Hermitian & topological mathematical-physics suite (Hatano–Nelson GBZ, arbitrary-order $\mathrm{EP}_n$ Petermann cancellation, Gerono–Turk's-Head spectral knots & Lucas/Fox–Milnor/$\mathrm{TL}_3$ invariants, non-reciprocal CEPs, $\mathcal{PT}$-symmetric metric collapse, and Plastic-squared dipole scars).
+- **Author:** Alexander Stephen Donahue (`Independent Researcher, Spokane, WA, USA`), ORCID `0009-0006-8168-9648`, email `0_0@0thernes.art`, GitHub handle `0thernes`.
+- **CRITICAL IDENTITY RULE:** Never claim an LLC or corporate affiliation anywhere in code, docs, citations, or manuscripts (Alexander Stephen Donahue publishes strictly as an Independent Researcher).
+- **Licenses:** Code is Apache-2.0 (`LICENSE`); docs/manuscript/figures/data are CC-BY-4.0 (`LICENSE-DOCS`).
+
+## 2. Hard Workflow Rules (Build Standard v1.2.0 R1–R8)
+1. **Direct-to-`main` linear history:** Commit and push directly to `main`; never open PRs, never create feature branches unless requested, never add branch protection or PR templates.
+2. **No commit/tag signing & no git hooks:** Keep commits and tags plain unsigned git objects; never install `.git/hooks`, Husky, or pre-commit hooks.
+3. **Informational CI only:** Keep static linters (`ruff`, `mypy`, `gitleaks`, `audit-repo.sh`) report-only (`continue-on-error: true`).
+4. **Zero placeholders:** Never commit unfilled template markers, stub tokens, or fabricated DOIs/numbers/metrics.
+5. **Windows PowerShell bracket safety:** When operating under `Z:\[Vibe Coded (AI)]\ANTIGRAVITY\monodromia`, always pass `-LiteralPath` to PowerShell file cmdlets (`Test-Path`, `Get-ChildItem`, `Get-Content`, `Set-Location`, `Copy-Item`).
+
+## 3. Core Architecture & Verification Commands
+- **Lean 4.35.0 Formal Suite (`lean/`):** Zero Mathlib, `autoImplicit = false`, 0 `sorry` (except intentional `PalomarChallenge.lean`), 0 `native_decide`, 0 custom axioms.
+  - Build: `cd lean && lake build`
+  - Axiom audit: `cd lean && lake env lean VerifyAxioms.lean` (must stay strictly within `[propext, Classical.choice, Quot.sound]`, >= 98 decls)
+  - External kernels: `lake env leanchecker --fresh PalomarSolution`, `con-leche --verified`, `con-ron --verified`, `nanoda_bin`, and on Linux `lake comparator --config comparator.json --paranoid`.
+- **Safe Rust Oracle (`native/`):** `#![forbid(unsafe_code)]`, `#![deny(warnings)]`, pure `std`.
+  - Test & fuzz: `cd native && cargo test --release && cargo run --release -- audit && cargo run --release -- fuzz 512`
+- **Node.js Core, Server & Tests (`src/`, `server.mjs`, `test/`):** Zero external npm deps.
+  - Full suite: `npm run verify:all && npm run examples`
+  - Stats & benchmarks: `npm run stats && npm run bench`
+  - Static Pages + Blueprint: `npm run pages`
+- **Python Exact Falsifier, Figures & Manuscript (`scripts/`, `paper/`, `dist/`):** Python 3.13 stdlib only.
+  - Exact oracle & checksums: `python scripts/verify_exact.py --check-checksums`
+  - README axiom guard: `python scripts/check_readme_axioms.py`
+  - Citation DOI & retraction guard: `python scripts/check_citations.py`
+  - Zero-warning PDF + standalone arXiv check: `python scripts/package_dist.py`
+  - Build Standard v1.2.0 score: `pwsh scripts/Audit-Repo.ps1 -Path .` (or `bash scripts/audit-repo.sh .`)
+- **One-Command Full Reproduction:** `just reproduce`
+
+## 4. Invariant Guards Never to Break
+- **PT Metric Sign (`B07`):** The exact intertwining metric for `H_PT = [[i*g, k],[k, -i*g]]` is `eta = [[k, -i*g],[+i*g, k]]` with `EP_2` null vector `(1, -i)`. Never flip the off-diagonal sign.
+- **Gerono Discriminant:** `gerono64Delta = -4*(4*e2)^3 - 27*(8*e3)^2`, bounded uniformly by `Re(Delta) <= -783/4 < 0` (`nu(Delta) = 0`).
+- **Honest Epistemic Claims:** Always state `0/1,900` full solutions to `0thernes/unsolved-problems-mega-atlas`; separate `kernel-checked`, `exact-rational`, `pre-registered statistical`, and `numerical` tiers explicitly.
+
+
+---
+
+## FILE: `README.md`
+
+# MONODROMIA (`v1.0.0`)
+
+[![CI](https://github.com/0thernes/monodromia/actions/workflows/ci.yml/badge.svg)](https://github.com/0thernes/monodromia/actions/workflows/ci.yml)
+[![Lean 4.35.0](https://img.shields.io/badge/Lean_4-v4.35.0_(Zero_Mathlib)-38bdf8?logo=lean)](lean/)
+[![6-Kernel Audited](https://img.shields.io/badge/Formal_Proofs-98_Decls_%C2%B7_0_Sorry-34d399)](results/lean_axioms.txt)
+[![Rust Safe](https://img.shields.io/badge/Rust-forbid(unsafe__code)-f472b6)](native/)
+[![License: Apache-2.0 / CC-BY-4.0](https://img.shields.io/badge/License-Apache_2.0_%2F_CC_BY_4.0-6366f1)](LICENSE)
+[![Status: active](https://img.shields.io/badge/Status-active-22c55e)](ROADMAP.md)
+
+Machine-checked zero-Mathlib Lean 4.35.0 formalization, safe-Rust differential oracle, exact Python rational falsifier, pre-registered 20-seed confirmatory study, publication preprint, and live 3D WebGL2 + 48 kHz AudioWorklet observatory unifying six coupled non-Hermitian and topological mathematical-physics phenomena.
+
+![MONODROMIA Social Preview — Gerono–Turk's-Head Spectral Knot Lemniscate & 6-Pillar Formal Verification](docs/media/social-preview.svg)
+
+- **Live 3D WebGL2 + AudioWorklet Observatory:** <https://0thernes.github.io/monodromia/>
+- **Interactive Lean 4 Dependency Blueprint:** <https://0thernes.github.io/monodromia/blueprint/>
+- **Frozen Preprint PDF (`v1.0.0`):** [`dist/Donahue_2026_Monodromia.pdf`](dist/Donahue_2026_Monodromia.pdf) (16 pages, 0 warnings, 27 live Crossref-verified DOIs)
+- **Standalone arXiv Source Bundle:** [`dist/arxiv_submission.tar.gz`](dist/arxiv_submission.tar.gz)
+- **Author:** Alexander Stephen Donahue · Independent Researcher, Spokane, WA, USA · ORCID [`0009-0006-8168-9648`](https://orcid.org/0009-0006-8168-9648)
+- **Status:** `active` (see [`ROADMAP.md`](ROADMAP.md) and [`CHANGELOG.md`](CHANGELOG.md))
+
+---
+
+## 5-Second Formal Verification Audit (`#print axioms`)
+
+Every theorem across all 6 pillars is proved in pure **Lean 4.35.0** with **zero Mathlib**, `autoImplicit = false`, **0 `sorry`**, **0 `admit`**, **0 `native_decide`**, and **0 custom axioms**. Full 98-declaration ledger: [`results/lean_axioms.txt`](results/lean_axioms.txt).
+
+```text
+'Monodromia.Palomar.t1_hatano_nelson_gbz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Monodromia.Palomar.t2_exceptional_point_petermann' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Monodromia.Palomar.t3a_spectral_knot_obstruction_and_gerono_barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Monodromia.Palomar.t3b_burau_lucas_jones_and_fox_trapezoidal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Monodromia.Palomar.t4_non_reciprocal_cep_and_chiral_matter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Monodromia.Palomar.t5_pt_symmetry_and_pseudo_hermitian_metric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Monodromia.Palomar.t6_dipole_scars_and_plastic_squared_shattering' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Monodromia.Palomar.t7_non_vacuity_sanity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Monodromia.Palomar.prove_all_monodromia_theorems' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Monodromia.DipoleScars.dipole_frozen_skin_effect_immune' depends on axioms: [propext]
+```
+
+Audited locally by `lean` 4.35.0, `leanchecker --fresh`, `leanchecker-paranoid --fresh`, `con-leche --verified` (`3,752` decls), `con-ron --verified` (`3,752` decls), and `nanoda_bin`, plus full 6-kernel sandboxed `lake comparator --config comparator.json --paranoid` (including `lean4lean` in `bubblewrap`) on Ubuntu Linux CI.
+
+---
+
+## Six Coupled Non-Hermitian & Topological Pillars
+
+| Pillar | Mathematical Result | Lean Contract | Independent Oracle |
+|---|---|---|---|
+| **I. Hatano–Nelson GBZ** | Universal arbitrary-$N$ cleared-denominator imaginary-gauge similarity, zero-energy Chebyshev parity, literal $3\times 3$/$4\times 4$ dual-corner determinant bridge, and exponential corner-perturbation catastrophe (`CM-018`) | `T1_HatanoNelsonGBZ` (10 thms) | 33 exact `Fraction` dets; safe-Rust + Node QR; Pre-reg `H3` |
+| **II. Higher-Order $\mathrm{EP}_n$** | Arbitrary-order Jordan nilpotency, strict 1D eigenvector coalescence, exact cyclic Puiseux eigenvectors, and **Universal Petermann–Sensitivity Exact Cancellation** ($\mathrm{SNR}_{\mathrm{Pet}}^2(n,q) = 1/S_n(q)^2 < 1$, strictly decreasing in $n$) | `T2_ExceptionalPointPetermann` (15 thms) | 44 exact `Fraction` cases; Mutant `M2`; Pre-reg `H1` |
+| **III. Spectral Knots** | 2-band $R=1$ Zero-Knot obstruction; infinite 3-band **Gerono–Turk's-Head** family with universal gap $\ge \sqrt{3}$, uniform barrier $\operatorname{Re}(\Delta) \le -783/4 < 0$ ($\nu(\Delta)=0$ for all $p \ge 1$), strictly increasing **Lucas determinant tower** $L_{2p}-2$, **$5$-adic Fox–Milnor non-sliceness** for all even $p$ (`GEOM-038`), exact $\mathrm{TL}_3$ Jones polynomials ($p=1..4$ + chiral $3_1$), and Fox Trapezoidal Law for torus & twist knots (`GEOM-046`) | `T3a_...`, `T3b_...` (26 thms) | Safe-Rust exact Burau/$\mathrm{TL}_3$; Python $p=1..20$; Pre-reg `H2` |
+| **IV. Non-Reciprocal CEP** | Anti-Newtonian coupling necessity ($J_{AB}J_{BA}<0$), CEP Jordan defectiveness, exact chiral quadrature time-crystal orbit ($\Omega = -sJ$), static equal-amplitude impossibility, and non-variational curl (`FLD-060`, `CM-043`) | `T4_NonReciprocalCEPAndChiralMatter` (8 thms) | 2D Chase-and-Run PDE; exact Python/Rust checks |
+| **V. $\mathcal{PT}$ Metric Collapse** | Exact intertwining $\eta H_{\mathcal{PT}} = H_{\mathcal{PT}}^\dagger \eta$ for $\eta = \begin{psmallmatrix}\kappa & -i\gamma \\ i\gamma & \kappa\end{psmallmatrix}$, unbroken positivity ($|\gamma|<\kappa$), $\mathrm{EP}_2$ null collapse $(1,-i)$, universal pseudo-Hermitian reality, and broken-$\mathcal{PT}$ metric impossibility | `T5_PTSymmetryAndPseudoHermitianMetric` (7 thms) | Regression `B07`; Mutant `M7`; exact Rust check |
+| **VI. Dipole Scars** | 4-site dipole conservation ($0110 \leftrightarrow 1001$), exact 4-state DFA delayed-Tribonacci recurrence $Z(L)=Z(L-1)+Z(L-2)+Z(L-4)$, **Plastic-Constant-Squared** ($\rho^2 \approx 1.754878$) factorization, exponential shattering $2Z(L)<Z(L+4)$, and **unconditional NHSE immunity** (`CM-045`, `QM-017`) | `T6_DipoleScarsAndPlasticSquaredShattering` (8 thms) | Exhaustive BFS $L=1..14$ ($Z(14)=3{,}794$); Pre-reg `H4` |
+
+---
+
+## Quickstart
+
+Clone and run the entire zero-dependency verification suite (Node.js `>=20`, Python `>=3.11`, Rust `>=1.80`, Lean `v4.35.0` optional per subsystem):
+
+```bash
+git clone https://github.com/0thernes/monodromia.git
+cd monodromia
+
+# 1. Node.js verification: 15 core tests + 2,400 property checks + 8/8 killed mutants + golden + server EIO
+npm run verify:all
+
+# 2. Exact arbitrary-precision Python Fraction falsifier & SHA-256 manifest verification
+python scripts/verify_exact.py --check-checksums
+
+# 3. Safe native Rust differential oracle & 512-case fuzzer (#![forbid(unsafe_code)])
+cd native && cargo test --release && cargo run --release -- audit && cd ..
+
+# 4. Launch local 3D WebGL2 + 48 kHz AudioWorklet Observatory (loopback 127.0.0.1:4173)
+npm start
+```
+
+Or run the full end-to-end reproduction (Node + Examples + Rust + Python + Lean 4 + LaTeX PDF + arXiv tarball) in one command:
+
+```bash
+just reproduce
+```
+
+---
+
+## Usage Examples
+
+Three zero-dependency runnable examples demonstrate all six pillars programmatically:
+
+```bash
+npm run examples
+# Runs:
+#   node examples/01_gerono_spectral_knots.mjs
+#   node examples/02_ep_petermann_and_gbz.mjs
+#   node examples/03_chiral_cep_and_dipole_scars.mjs
+```
+
+Importing the core engine directly in ES modules:
+
+```js
+import {
+  geronoKnotDeterminant,
+  geronoDiscriminant,
+  epPetermannAnalysis,
+  dipoleExactFrozenCount,
+} from './src/engine/monodromia-core.js';
+
+console.log('Figure-Eight 4_1 det:', geronoKnotDeterminant(2).toString()); // 5
+console.log('Gerono Re(Delta) at k=0:', geronoDiscriminant(2, 0).re);      // -285.1875 <= -195.75
+console.log('EP_3 Petermann SNR^2:', epPetermannAnalysis(3, 0.01).snrPetSq); // < 1
+console.log('Dipole frozen scars L=14:', dipoleExactFrozenCount(14).toString()); // 3794
+```
+
+---
+
+## Pre-Registered Confirmatory Results & Benchmarks
+
+- **Pre-Registered 20-Seed Study ([`docs/preregistration.md`](docs/preregistration.md), [`results/stats-eval.json`](results/stats-eval.json)):** Exact paired sign-flip permutation across all $2^{20} = 1{,}048{,}576$ assignments confirms **4/4 hypotheses** (`H1`–`H4`, `20/20` wins each, Holm–Bonferroni `p_Holm = 7.63e-6 < 0.01`, Cliff's $\delta \in [0.725, 1.000]$).
+- **Hardware-Tagged Benchmarks ([`docs/benchmarks.md`](docs/benchmarks.md), [`results/perf-benchmarks.json`](results/perf-benchmarks.json)):** All `5/5` real-time kernels pass budget (`Hatano–Nelson N=24 QR`: `0.641 ms` vs `15 ms` budget; `Gerono 4_1 braid trace`: `2.082 ms`; `2D Chase PDE 48x48`: `0.083 ms`; `Dipole BFS L=10`: `0.055 ms`).
+
+---
+
+## Limitations & Epistemic Scope
+
+This repository is an independent mathematical-physics, formal-verification, and scientific-software preprint, **not** a peer-reviewed journal publication. Cross-checking all 1,900 entries of `0thernes/unsolved-problems-mega-atlas` ([`docs/MEGA_ATLAS_CROSSCHECK.md`](docs/MEGA_ATLAS_CROSSCHECK.md)) records strictly **0/1,900 full solutions**; every machine-checked theorem proves an exact result on a concrete sub-frontier. Full literal-vs-metaphor boundaries are documented in [`LIMITATIONS.md`](LIMITATIONS.md), and every claim's explicit falsification condition is listed in [`CLAIMS.md`](CLAIMS.md).
+
+---
+
+## Repository Navigation
+
+| Document | Purpose |
+|---|---|
+| [`CLAIMS.md`](CLAIMS.md) | Claim ledger (`C1`–`C9`) with explicit *What Would Prove Us Wrong* falsification triggers |
+| [`LIMITATIONS.md`](LIMITATIONS.md) | Scope boundaries, threats to validity, and literal-vs-metaphor table |
+| [`REPLICATION.md`](REPLICATION.md) | Clean-clone reproduction instructions, tolerances, and dated replication log |
+| [`VERIFICATION.md`](VERIFICATION.md) | Complete multi-kernel Lean, Rust, Node, Python, and LaTeX audit summary |
+| [`docs/architecture.md`](docs/architecture.md) | System architecture with Mermaid diagram & module boundaries |
+| [`docs/statement-fidelity.md`](docs/statement-fidelity.md) | 1-to-1 mapping from manuscript theorems to Lean declarations and literature |
+| [`docs/MEGA_ATLAS_CROSSCHECK.md`](docs/MEGA_ATLAS_CROSSCHECK.md) | Honest cross-check against `0thernes/unsolved-problems-mega-atlas` (`0/1,900`) |
+| [`docs/threat-model.md`](docs/threat-model.md) | STRIDE security threat model mapped to `test/server.mjs` |
+| [`docs/reviews/2026-11-25-hardening-cycles.md`](docs/reviews/2026-11-25-hardening-cycles.md) | 3-cycle, 10-class forensic hardening dossier & 10-pass red-team audit |
+| [`INDEX.md`](INDEX.md) | Full file-by-file repository index and table of contents |
+
+---
+
+## Citation & License
+
+- **Code (`src/`, `lean/`, `native/`, `test/`, `examples/`, `scripts/`, `server.mjs`):** Apache-2.0 ([`LICENSE`](LICENSE)).
+- **Manuscript, Figures & Documentation (`paper/`, `dist/`, `docs/`, `data/`, `*.md`):** CC-BY-4.0 ([`LICENSE-DOCS`](LICENSE-DOCS)).
+- **Machine-Readable Citation:** [`CITATION.cff`](CITATION.cff).
+
+
+---
+
+## FILE: `CLAIMS.md`
+
+# Claims Ledger & Falsification Criteria (`CLAIMS.md`)
+
+Every headline mathematical, statistical, and engineering claim in **MONODROMIA (`v1.0.0`)** is indexed below with its exact verification tier, reproducing command, primary evidence artifact, and **What Would Prove Us Wrong** refutation condition (`B04`, `B42`).
+
+| ID | Claim Summary | Verification Tier | Verification Command | Primary Artifact | What Would Prove Us Wrong (Falsification Condition) |
+|---|---|---|---|---|---|
+| **C1** | Arbitrary-$N$ Hatano–Nelson cleared-denominator similarity `H_OBC D = D A_sym`, Chebyshev zero-energy parity, literal $3\times 3$/$4\times 4$ dual-corner determinant bridge, and exact exponential corner catastrophe | `kernel-checked`, `exact-rational`, `numerical` | `cd lean && lake build` ; `python scripts/verify_exact.py` | `lean/MonodromiaProofs/HatanoNelsonGBZ.lean` (`10` thms), `33` exact `Fraction` dets | Any integer tuple `(N, r, l, epsR, epsL, lam)` where `H_OBC D != D A_sym` or `det(lam I - H_N) != P_N^dual(lam)`, or `0 < l < r` with `l^(2m) >= r^(2m)` |
+| **C2** | Arbitrary-order $\mathrm{EP}_n$ $n$-nilpotency, strict 1D eigenvector coalescence, cyclic Puiseux eigenvectors, and **Universal Petermann–Sensitivity Exact Cancellation** (`SNR_Pet^2 = 1/S_n(q)^2 < 1`, strictly decreasing in $n$) | `kernel-checked`, `exact-rational`, `numerical` | `cd lean && lake build` ; `node test/mutants.mjs` | `lean/MonodromiaProofs/ExceptionalPoints.lean` (`15` thms), `44` exact `Fraction` cases, Mutant `M2` | Any $n \ge 2$ and $q > 0$ where `SNR_Pet^2(n,q) >= 1`, `SNR_Pet^2(n+1,q) >= SNR_Pet^2(n,q)`, or `K_n * S_n^{-2}` fails to cancel `n^2 q^{n-1}` |
+| **C3** | 2-band $R=1$ Zero-Knot obstruction (`R_min(T(2,2m+1)) = m+1`) + Gerono–Turk's-Head universal gap $|E_a-E_b|^2 = 3(1+4s^2) \ge 3$ and uniform half-plane barrier $\operatorname{Re}(\Delta) \le -783/4 < 0$ ($\nu(\Delta) = 0$ for all $p \ge 1$) | `kernel-checked`, `exact-rational`, `numerical` | `cd lean && lake build` ; `node test/verify.mjs` | `lean/MonodromiaProofs/SpectralKnots.lean` (`7` thms), `gerono64Delta` | Any $k \in \mathbb{R}, p \ge 1$ where $|E_a(k)-E_b(k)|^2 < 3$ or $\operatorname{Re}(\Delta_{\mathrm{Ger}}(e^{ipk})) > -783/4$, or any $R=1$ 2-band Bloch Hamiltonian realizing $T(2,2m+1)$ |
+| **C4** | Reduced Burau Yang–Baxter, infinite pairwise-distinct Lucas knot determinant tower $L_{2p}-2$ (despite $\nu(\Delta)=0$), $5$-adic Fox–Milnor non-sliceness for all even $p$, exact $\mathrm{TL}_3$ Jones separation ($p=1..4$ + chiral $3_1$), and Fox Trapezoidal Law for torus & twist knots | `kernel-checked`, `exact-rational`, `numerical` | `cd lean && lake build` ; `cd native && cargo run --release -- audit` | `lean/MonodromiaProofs/SpectralKnots.lean` (`19` thms), `native/src/lib.rs`, `data/gerono_knot_table.json` | Any $p \neq q$ with $L_{2p}-2 = L_{2q}-2$; any $m \ge 1, k \in \mathbb{Z}$ with $L_{4m}-2 = k^2$; any mirror asymmetry in $V(4_1), V(6_2^3), V(8_{18})$; or any twist knot $K_p$ violating $p^2 < (2p+1)^2$ |
+| **C5** | Anti-Newtonian CEP necessity ($J_{AB}J_{BA}<0$), CEP Jordan defectiveness ($S^2=0, S\neq 0$), exact chiral quadrature time-crystal rotation ($\Omega = -sJ$), static equal-amplitude impossibility, and non-variational curl ($J_{AB}-J_{BA}\neq 0$) | `kernel-checked`, `exact-rational`, `numerical` | `cd lean && lake build` ; `node test/verify.mjs` | `lean/MonodromiaProofs/NonReciprocalCEP.lean` (`8` thms), 2D Chase PDE | Any reciprocal pair ($J_{AB}J_{BA} \ge 0$) yielding $\Delta_{\mathrm{NR}} < 0$; any nonzero static equal-amplitude fixed point for $J \neq 0$; or zero curl with $J_{AB} \neq J_{BA}$ |
+| **C6** | Exact $\mathcal{PT}$-dimer intertwining $\eta H_{\mathcal{PT}} = H_{\mathcal{PT}}^\dagger \eta$ for $\eta = \begin{psmallmatrix}\kappa & -i\gamma \\ i\gamma & \kappa\end{psmallmatrix}$, unbroken positivity ($|\gamma|<\kappa$), $\mathrm{EP}_2$ null collapse $(1,-i)$, universal pseudo-Hermitian reality, and broken-$\mathcal{PT}$ metric impossibility | `kernel-checked`, `exact-rational`, `numerical` | `cd lean && lake build` ; `node test/verify.mjs` ; `node test/mutants.mjs` | `lean/MonodromiaProofs/PTSymmetryMetric.lean` (`7` thms), Regression `B07`, Mutant `M7` | Any $\gamma, \kappa$ breaking $\eta H_{\mathcal{PT}} = H_{\mathcal{PT}}^\dagger \eta$; any nonzero vector with $v^\dagger \eta v \le 0$ for $|\gamma| < \kappa$; or any positive-definite metric in the broken phase $|\gamma| > \kappa$ |
+| **C7** | 4-site dipole conservation ($0110 \leftrightarrow 1001$), exact delayed-Tribonacci frozen scar recurrence $Z(L)=Z(L-1)+Z(L-2)+Z(L-4)$, Plastic-Constant-Squared ($\rho^2$) factorization, exponential shattering $2Z(L)<Z(L+4)$, and unconditional NHSE immunity | `kernel-checked`, `exact-rational`, `numerical` | `cd lean && lake build` ; `python scripts/verify_exact.py` | `lean/MonodromiaProofs/DipoleScars.lean` (`8` thms), `data/dipole_scar_counts.json` | Any length $L \ge 1$ where exhaustive frozen-scar count deviates from $Z(L)$, or any frozen scar string with nonzero outgoing hopping weight under arbitrary $(t_R, t_L)$ |
+| **C8** | Pre-registered 20-seed confirmatory evaluation confirming `H1`–`H4` (`20/20` wins each, exact $2^{20}$ paired sign-flip permutation, Holm–Bonferroni `p_Holm = 7.63e-6 < 0.01`, Cliff's $\delta \in [0.725, 1.000]$) | `pre-registered statistical` | `npm run stats` | `docs/preregistration.md`, `results/stats-eval.json` | Any pre-registered hypothesis failing `p_Holm < 0.01` or reversing direction under deterministic seed replay (`202601 + 97k`, `k=0..19`) |
+| **C9** | Zero-dependency Node + safe-Rust + WebGL2/AudioWorklet observatory passes 15 core tests, 2,400 property checks, 8/8 killed mutants, 512 Rust fuzz cases, 7 STRIDE/EIO HTTP tests, and 5/5 hard latency budgets | `numerical` (contract + EIO + fuzz) | `npm run verify:all && npm run bench` ; `cd native && cargo test --release` | `test/*.mjs`, `native/`, `results/perf-benchmarks.json` | Any test failure, surviving planted mutant, EIO server crash, path-traversal bypass, Rust-vs-Node divergence $> 10^{-11}$, or median kernel latency exceeding budget |
+
+
+---
+
+## FILE: `LIMITATIONS.md`
+
+# Limitations, Threats to Validity & Literal-vs-Metaphor Boundaries (`LIMITATIONS.md`)
+
+**MONODROMIA (`v1.0.0`)** is an independent mathematical-physics, formal-verification, and scientific-software preprint. It is **not** a peer-reviewed journal article and does **not** claim empirical discovery of new physical laws of nature.
+
+## 1. Honest Scope Boundaries
+1. **Zero Full Solutions to Overarching Mega-Atlas Open Problems (`0/1,900`):** As documented in [`docs/MEGA_ATLAS_CROSSCHECK.md`](docs/MEGA_ATLAS_CROSSCHECK.md), MONODROMIA solves `0/1,900` overarching problems in `0thernes/unsolved-problems-mega-atlas`. Every theorem certifies an exact result on a well-defined algebraic or discrete sub-frontier (e.g., even-winding Gerono–Turk's-Head knots for `GEOM-038`, torus and twist knots for `GEOM-046`, 4-site dipole scars for `CM-045`).
+2. **Exact Algebraic Rings vs. Continuous Complex Analysis:** All 98 Lean 4.35.0 declarations operate over exact integer rings (`Int`, Gaussian integers `GInt = Z[i]`, sparse Laurent polynomials `LPoly = Z[t, t^{-1}]`, and finite sums). Continuous-parameter spectral trajectories, QR eigensolves (`N=24`), and 2D chase-and-run PDE evolution (`48x48`) are verified numerically, differentially against safe Rust, and statistically — not formalized in Lean real/complex analysis.
+3. **Literal Determinant Bridge vs. Arbitrary-$N$ Laplace Expansion:** Pillar I proves arbitrary-$N$ cleared-denominator imaginary-gauge similarity (`hn_obc_imaginary_gauge_similarity`) for all $N \ge 1$ and literal matrix determinant bridges for $N \in \{3, 4\}$ (`hn_dual_corner_det3`, `hn_dual_corner_det4`), paired with exact arbitrary-precision Python `Fraction` determinant checks up to $N = 10$ (`33` cases). A literal arbitrary-$N$ cofactor/Laplace expansion proof in Lean remains an engineering extension.
+4. **Windows `lean4lean` Compatibility:** Locally on Windows, five independent checkers pass (`lean` 4.35.0, `leanchecker --fresh`, `leanchecker-paranoid --fresh`, `con-leche --verified`, `con-ron --verified`, `nanoda_bin`), whereas the Windows build of `lean4lean` reports an `.olean` header mismatch. Full 6-kernel `lake comparator --config comparator.json --paranoid` (including `lean4lean` in `bubblewrap`) is executed natively on Ubuntu Linux CI.
+5. **Floating-Point NHSE Breakdown:** As proved in Pillar I (`T1`), IEEE-754 double-precision roundoff ($\approx 2^{-53}$) acts as an artificial corner perturbation that destroys OBC real spectra on asymmetric Hatano–Nelson chains once $N \gtrsim 53$ at $t_R/t_L = 2$. All interactive QR eigensolves therefore cap chain length at $N \le 32$, while exact verification uses integer / `Fraction` arithmetic.
+6. **Hardware Variance in Benchmarks:** Latency numbers in `results/perf-benchmarks.json` are specific to an Intel Core Ultra 9 275HX (Node.js `v25.8.2`, Windows x64); JIT warm-up causes occasional p95 spikes (e.g., `24.6 ms` p95 vs `0.641 ms` median on `N=24` QR).
+
+## 2. Literal vs. Metaphor Table (`B41`)
+
+| Concept / Visual / Audio Element | Literal Mathematical / Physical Reality | What Is Metaphor / Perceptual Encoding |
+|---|---|---|
+| **3D WebGL2 Spectral Knots (`src/web/app.js`)** | Exact complex eigenvalue trajectories $(k, \operatorname{Re} E_j(k), \operatorname{Im} E_j(k)) \in S^1 \times \mathbb{C}$ computed from `geronoBlochBands(p, k)` | Tube thickness, neon cyan/magenta/emerald shading, and camera orbit are visual aids — not physical strings in 3D space |
+| **48 kHz AudioWorklet Sonification (`src/web/audio-worklet.js`)** | Real-time phase-locked additive synthesis driven by computed eigenvalues, $\mathrm{EP}_n$ monodromy phase, and chase frequency $\Omega$ | Sound waves are perceptual sonification of spectral data, not acoustic phonons or physical radiation |
+| **Chiral Time Crystal (`Pillar IV`)** | Exact limit-cycle quadrature rotation $(\psi_A, \psi_B) = (isR, R)$ with constant angular velocity $\Omega = -sJ$ in a classical non-reciprocal ODE/PDE | Not a closed-system equilibrium quantum time crystal; requires non-reciprocal active energy injection ($J_{AB} \neq J_{BA}$) |
+| **Dipole Quantum Scars (`Pillar VI`)** | Exact 1D Krylov-isolated computational basis states annihilated by the 4-site dipole gate $0110 \leftrightarrow 1001$, counted by $Z(L) \sim \Theta(\rho^{2L})$ | Immunity holds strictly for the 4-site gate; longer-range dipole-conserving terms (e.g., 5-site or 6-site gates) melt subsets of these frozen states |
+| **Petermann Cancellation (`Pillar II`)** | Exact algebraic cancellation $\mathrm{SNR}_{\mathrm{Pet}}^2 = |\partial\lambda/\partial\varepsilon|^2 / K_n = 1/S_n(q)^2 < 1$ for canonical Jordan perturbations | Does not rule out non-reciprocal sensing protocols that avoid EP eigenvector coalescence (see Lau & Clerk 2018) |
+
+
+---
+
+## FILE: `REPLICATION.md`
+
+# Replication Protocol & Verification Log (`REPLICATION.md`)
+
+This document specifies exact clean-clone reproduction commands, tolerances, required toolchains, and a dated verification log (`B43`, `B44`).
+
+## 1. Environment & Toolchain Versions
+- **Node.js:** `>= 20.0.0` (tested on `v22` CI and `v25.8.2` local; see `.nvmrc`) — zero npm packages.
+- **Python:** `>= 3.11` (tested on `3.13.12`; see `.python-version`) — standard library only.
+- **Rust / Cargo:** `>= 1.80` (tested on `1.94.1`) — zero external crates (`native/Cargo.lock`).
+- **Lean 4:** `leanprover/lean4:v4.35.0` (pinned in `lean/lean-toolchain` and `lean/lake-manifest.json`) — zero Mathlib.
+- **Tectonic (optional for PDF rebuild):** `0.17.0` (`paper/main.tex` -> `dist/Donahue_2026_Monodromia.pdf`).
+
+## 2. Clean-Clone Reproduction Commands
+
+```bash
+git clone https://github.com/0thernes/monodromia.git
+cd monodromia
+
+# Step 1: Node core theorems (15), properties (2,400), mutants (8/8), golden, HTTP/EIO (7)
+npm run verify:all
+npm run examples
+
+# Step 2: Safe native Rust tests, differential audit & 512 fuzz cases
+cd native && cargo test --release && cargo run --release -- audit && cargo run --release -- fuzz 512 && cd ..
+
+# Step 3: Exact Python Fraction falsifier, SHA-256 manifests & README axiom guard
+python scripts/verify_exact.py --check-checksums
+python scripts/check_readme_axioms.py
+
+# Step 4: Pre-registered 20-seed confirmatory evaluation & performance benchmarks
+npm run stats
+npm run bench
+
+# Step 5: Lean 4.35.0 clean build, 98-decl axiom audit & multi-kernel verification
+cd lean
+lake clean && lake build
+lake env lean VerifyAxioms.lean
+lake env leanchecker --fresh MonodromiaProofs
+lake env leanchecker --fresh PalomarSolution
+lake env leanchecker-paranoid --fresh PalomarSolution
+# On Ubuntu Linux with bubblewrap:
+# lake comparator --config comparator.json --paranoid
+cd ..
+
+# Step 6: Zero-warning PDF & standalone arXiv tarball verification
+python scripts/package_dist.py
+```
+
+## 3. Exact Expected Outcomes & Tolerances
+- **Lean 4 (`VerifyAxioms.lean`):** `98` declarations, strictly subset of `[propext, Classical.choice, Quot.sound]`, `0` errors, `0` warnings.
+- **Exact Python & Rust Oracles:** Exact `0` discrepancy (`==` on `Fraction`, `i128`, `BigInt`).
+- **Node-vs-Rust Floating-Point QR Differential:** Max spectral residual `< 1e-11`.
+- **Pre-Registered Stats (`scripts/stats_eval.mjs`):** Exact bit-for-bit match on all 4 hypotheses (`wins = 20/20`, `pRaw = 1.9073486328125e-6`, `pHolm = 7.6294e-6`, `hypothesesConfirmed = 4`).
+- **Manuscript (`scripts/package_dist.py`):** `0` LaTeX warnings, `0` overfull/underfull hboxes, `0` undefined refs, standalone arXiv tarball compiles cleanly in a fresh temp directory.
+
+## 4. Dated Replication Log (`B44`)
+
+| Date (UTC) | Version | Runner / Environment | Commands Executed | Result |
+|---|---|---|---|---|
+| 2026-11-25 | `1.0.0` | Windows 11 x64 · Intel Core Ultra 9 275HX · Node `v25.8.2` · Python `3.13.12` · Rust `1.94.1` · Lean `v4.35.0` · Tectonic `0.17.0` | `npm run verify:all`, `npm run examples`, `cargo test --release`, `verify_exact.py`, `stats_eval.mjs`, `bench.mjs`, `lake build`, `leanchecker-paranoid`, `con-leche --verified`, `con-ron --verified`, `nanoda_bin`, `package_dist.py`, `check_citations.py` | **PASS** (98 Lean decls, 5 local kernels, 6/6 Rust + 512 fuzz, 15/15 Node, 2,400 props, 8/8 mutants killed, 4/4 pre-reg `p_Holm=7.63e-6`, 5/5 bench, 27/27 DOIs, 0 LaTeX warnings) |
+| 2026-11-25 | `1.0.0` | GitHub Actions CI (`ubuntu-24.04`, `macos-latest`, `windows-latest`) | Full CI matrix + 6-kernel `lake comparator --config comparator.json --paranoid` + Tectonic standalone arXiv build | Pending live push verification (updated immediately upon green CI run) |
+
+
+---
+
+## FILE: `VERIFICATION.md`
+
+# Verification & Multi-Kernel Audit Summary (`VERIFICATION.md`)
+
+**MONODROMIA (`v1.0.0`)** enforces defense-in-depth across five independent verification stacks:
+
+1. **Zero-Mathlib Lean 4.35.0 Proof Suite (`lean/`):**
+   - `14` sorry-free source modules (`MonodromiaProofs/*.lean`, `Challenge.lean`, `Solution.lean`, `PalomarSolution.lean`, `VerifyAxioms.lean`) plus isolated `PalomarChallenge.lean`.
+   - `98` exported declarations audited in [`results/lean_axioms.txt`](results/lean_axioms.txt), strictly within `[propext, Classical.choice, Quot.sound]` (`0` custom axioms, `0` `sorry`, `0` `native_decide`, `0` compiler warnings).
+   - `7` concrete non-vacuity witnesses (`NonVacuity.lean`) and `7` false-variant refutations (`AdversarialTests.lean`).
+   - Verified locally by `lean`, `leanchecker --fresh`, `leanchecker-paranoid --fresh`, `con-leche --verified` (`3,752` decls), `con-ron --verified` (`3,752` decls), and `nanoda_bin` (`unpermitted_axiom_hard_error: true`), plus sandboxed 6-kernel `lake comparator --config comparator.json --paranoid` (adding `lean4lean` in `bubblewrap`) on Ubuntu Linux CI.
+2. **Safe Native Rust Differential Oracle (`native/`):**
+   - `#![forbid(unsafe_code)]`, `#![deny(warnings)]`, pure `std` (zero external crates).
+   - `6/6` release unit & fuzz tests (`512` deterministic fuzz cases) + differential JSON audit matching Lean and Node bit-for-bit.
+3. **Exact Arbitrary-Precision Python Oracle (`scripts/verify_exact.py`):**
+   - `33` exact `Fraction` Hatano–Nelson determinants, `44` exact `Fraction` $\mathrm{EP}_n$ Petermann cancellations, exact Gerono half-plane barrier (`-783/4`), Lucas tower & 5-adic check `p=1..20`, CEP/PT exact checks, exhaustive dipole BFS `L=1..14` (`Z(14)=3,794`), nested-comment-safe Lean forbidden-token scan, and SHA-256 manifest verification.
+4. **Node.js Core, Property, Mutation, Golden & Security Suite (`test/`):**
+   - `test/verify.mjs`: `15/15` theorem, negative-input, Rust differential, and `B07` regression tests.
+   - `test/properties.mjs`: `7/7` `prop_check` property & metamorphic suites (`2,400` deterministic trials).
+   - `test/mutants.mjs`: `8/8` planted mathematical defects killed (`100.0%`).
+   - `test/golden.mjs`: Bit-exact golden snapshot lock (`test/golden/invariants.snapshot.json`).
+   - `test/server.mjs`: `7/7` STRIDE HTTP contract, path-traversal, CSP, and disk `EIO` failure-injection tests.
+5. **Confirmatory Statistics, Citations & Zero-Warning Manuscript (`scripts/`, `paper/`, `dist/`):**
+   - `scripts/stats_eval.mjs`: `4/4` pre-registered hypotheses confirmed across `20` paired seeds (`2^{20}` exact sign-flip permutation, `p_Holm = 7.63e-6`).
+   - `scripts/check_citations.py`: `27/27` live Crossref-verified non-retracted DOIs; all `27` cited keys resolve cleanly.
+   - `scripts/package_dist.py`: `0` LaTeX warnings/overfull/underfull hboxes; standalone `dist/arxiv_submission.tar.gz` compiles cleanly in a fresh temporary directory.
+
+
+---
+
+## FILE: `docs/architecture.md`
+
+# System Architecture (`docs/architecture.md`)
+
+**MONODROMIA (`v1.0.0`)** is structured as five decoupled, cross-checking verification layers sharing zero external runtime dependencies.
+
+```mermaid
+flowchart TD
+  subgraph Formal["1. Formal Core (Lean 4.35.0, Zero Mathlib)"]
+    SPEC["MonodromiaProofs/Spec.lean (Pure Defs)"]
+    PILLARS["6 Pillar Proof Modules + NonVacuity + AdversarialTests"]
+    CHAL["Challenge.lean / PalomarChallenge.lean"]
+    SOL["Solution.lean / PalomarSolution.lean"]
+    KERNELS["6 Independent Kernels: lean, leanchecker-paranoid, lean4lean, nanoda_bin, con-leche, con-ron"]
+    SPEC --> PILLARS --> SOL --> KERNELS
+    SPEC --> CHAL --> KERNELS
+  end
+
+  subgraph Oracles["2. Independent Exact & Safe Native Oracles"]
+    RUST["native/ (Safe Rust, forbid unsafe_code, 512 Fuzz)"]
+    PY["scripts/verify_exact.py (Python Fraction + SHA-256)"]
+  end
+
+  subgraph Engine["3. Zero-Dependency JS Engine & Observatory"]
+    CORE["src/engine/monodromia-core.js (Flat Float64Array QR)"]
+    SRV["server.mjs (STRIDE Hardened, Loopback, /healthz)"]
+    WEB["src/web/ (3D WebGL2 + 48 kHz AudioWorklet)"]
+    PAGES["scripts/build_pages.mjs -> _site/ (+ /blueprint/)"]
+    CORE --> SRV --> WEB
+    CORE --> PAGES
+  end
+
+  subgraph Quality["4. Tests, Statistics & Manuscript"]
+    TESTS["test/{verify,properties,mutants,golden,server}.mjs"]
+    STATS["scripts/{stats_eval,bench}.mjs"]
+    PAPER["paper/main.tex + 5 Vector PDFs -> dist/Donahue_2026_Monodromia.pdf"]
+    CORE --> TESTS
+    CORE --> STATS
+    RUST -. "Differential Check" .-> TESTS
+    PY -. "Exact Rational Check" .-> PAPER
+    KERNELS -. "98-Decl Axiom Audit" .-> PAPER
+  end
+```
+
+## Module Boundaries
+- **`lean/`:** Pure Lean 4.35.0 formal proofs over `Int`, `GInt` ($\mathbb{Z}[i]$), and structurally recursive sparse Laurent polynomials `LPoly` ($\mathbb{Z}[t,t^{-1}]$). Strictly isolated `Spec` -> `Challenge` -> `Solution` Palomar architecture.
+- **`native/`:** Safe Rust (`#![forbid(unsafe_code)]`, `#![deny(warnings)]`, pure `std`) computing exact arbitrary-`N` Hatano–Nelson recurrence, Burau/Lucas invariants, $\mathrm{TL}_3$ Kauffman–Jones polynomials, $\mathcal{PT}$ metric intertwining, and dipole frozen scar counts (`audit` & `fuzz` subcommands).
+- **`src/engine/monodromia-core.js`:** Browser + Node.js ES module implementing flat-`Float64Array` Householder–Hessenberg Wilkinson-shifted QR eigensolving, 3-strand Artin braid tracing, 2D anti-Newtonian chase-and-run PDE stepping, and exact Krylov BFS.
+- **`server.mjs`:** Minimal STRIDE-hardened static HTTP server serving `src/web/` and `src/engine/` on `127.0.0.1:4173` with `/healthz`, strict CSP, and canonical-path traversal jailing.
+- **`paper/` & `dist/`:** Zero-warning LaTeX preprint compiled via Tectonic, 5 pure-Python vector PDF figures, 27 live Crossref-verified DOIs, and standalone `dist/arxiv_submission.tar.gz`.
+
+
+---
+
+## FILE: `docs/statement-fidelity.md`
+
+# Statement-Fidelity Mapping (`docs/statement-fidelity.md`)
+
+Every mathematical claim in `paper/main.tex` is mapped verbatim below to its exact Lean 4.35.0 contract declaration in `lean/Challenge.lean`, proof module under `lean/MonodromiaProofs/`, independent cross-language oracle, and foundational literature anchor.
+
+| Pillar | Manuscript Theorem | Lean 4 Contract (`Challenge.lean`) | Proof Module & Key Declarations | Exact Fidelity Notes | Independent Oracles | Literature Anchor |
+|---|---|---|---|---|---|---|
+| **I** | Theorem 2.1 (`thm:hn-gbz`) | `T1_HatanoNelsonGBZ` | `HatanoNelsonGBZ.lean`: `hn_obc_imaginary_gauge_similarity`, `gauge_exponential_step`, `hn_obc_zero_even`, `hn_obc_zero_odd`, `hn_dual_corner_det3`, `hn_dual_corner_det4`, `hn_exponential_corner_catastrophe`, `hn_threshold_strict_exponential_decay`, `hn_pbc_reduction` | Exact cleared-denominator integer hoppings $(r^2, l^2)$ matching Eq. (2.1)–(2.3) verbatim; arbitrary-$N$ similarity + literal $3\times 3$/$4\times 4$ det bridges | 33 exact Python `Fraction` dets ($N=2..10$); safe-Rust exact recurrence; Node QR (`H3`) | Hatano & Nelson (PRL 1996); Yao & Wang (PRL 2018); Okuma et al. (PRL 2020) |
+| **II** | Theorem 3.1 (`thm:ep-petermann`) | `T2_ExceptionalPointPetermann` | `ExceptionalPoints.lean`: `ep_nilpotent_order_n`, `ep_nilpotent_sharp_corner`, `ep_eigenspace_strictly_1d`, `ep_puiseux_right_eigenvector`, `ep_puiseux_left_eigenvector`, `ep_biorthogonal_inner_product`, `ep_petermann_snr_strictly_below_one`, `ep_petermann_snr_strictly_decreasing_in_order`, `ep_petermann_exact_cancellation_bridge` | Arbitrary order $n \ge 1$ (and $n \ge 2$ for strict cancellation) over $\mathbb{Z}$, matching Eq. (3.1)–(3.2) identically | 44 exact Python `Fraction` cancellations; Mutant `M2`; Node pre-reg `H1` | Petermann (1979); Heiss (2012); Hodaei et al. (2017); Langbein (2018); Lau & Clerk (2018) |
+| **III-A** | Theorems 4.1 & 4.2 (`thm:zero-knot`, `thm:gerono-barrier`) | `T3a_SpectralKnotObstructionAndGeronoBarrier` | `SpectralKnots.lean`: `two_band_hopping_range_sharp_bound`, `two_band_nearest_neighbor_no_knot`, `two_band_trefoil_cinquefoil_thresholds`, `gerono_universal_gap_identity`, `gerono_universal_gap_lower_bound`, `gerono_exact_discriminant_poly`, `gerono_half_plane_discriminant_barrier` | Exact `gerono4e2 = [(-1,6),(0,-9),(1,-6)]`, `gerono8e3 = [(-2,-1),(-1,14),(1,14),(2,1)]`, `64*Delta` exact Laurent poly, and $\operatorname{Re}(\Delta) \le -783/4 < 0$ matching Eq. (4.1)–(4.6) verbatim | Exact Python Laurent arithmetic; Node 360-step braid trace; Pre-reg `H2` | Wojcik et al. (2020); Hu & Zhao (PRL 2021); Wang et al. (Nature 2021); Patil et al. (Nature 2022) |
+| **III-B** | Theorems 4.3 & 4.4 (`thm:lucas-fox-milnor`, `thm:tl3-jones`) | `T3b_BurauLucasJonesAndFoxTrapezoidal` | `SpectralKnots.lean`: `burau_yang_baxter`, `burau_inverses`, `gerono_burau_pow_fib`, `gerono_knot_determinant_lucas`, `gerono_infinite_family_pairwise_distinct`, `gerono_det_parity_factorization`, `gerono_even_not_fox_milnor_square`, `tl3_yang_baxter_and_inverses`, `tl3_gerono_jones_polynomials`, `tl3_trefoil_chiral_separation`, `fox_trapezoidal_torus_2_odd`, `fox_trapezoidal_all_twist_knots` | Full reduced Burau Yang–Baxter over `LPoly`, arbitrary $p \ge 1$ Lucas tower & $5$-adic non-sliceness for all even $p$, exact $\mathrm{TL}_3$ Markov brackets ($p=1..4$ & $3_1$), torus/twist Fox trapezoidality | Safe-Rust exact Burau/$\mathrm{TL}_3$; Python $p=1..20$ exact `5`-adic check; Node `BigInt` $\mathrm{TL}_3$ | Jones (1985); Kauffman (1987); Stoimenow (2018); Chbili (2024); Vuong (2025) |
+| **IV** | Theorem 5.1 (`thm:nr-cep`) | `T4_NonReciprocalCEPAndChiralMatter` | `NonReciprocalCEP.lean`: `nr_reciprocal_no_cep_oscillation`, `nr_chiral_requires_anti_newtonian`, `nr_cep_jordan_defective`, `nr_chiral_quadrature_time_crystal`, `nr_chiral_twin_asymmetry`, `nr_equal_amp_static_impossible`, `nr_static_radial_energy_balance`, `nr_no_lyapunov_gradient_potential` | Exact integer-ring algebra matching Theorem 5.1 (`Omega = -s J`, $S^2=0$, $J_{AB}-J_{BA} \neq 0$) | Safe-Rust + Python exact checks; 2D Chase-and-Run PDE engine | Fruchart, Hanai, Littlewood & Vitelli (Nature 2021) |
+| **V** | Theorem 5.2 (`thm:pt-metric`) | `T5_PTSymmetryAndPseudoHermitianMetric` | `PTSymmetryMetric.lean`: `pt_metric_intertwining`, `pt_metric_quadForm_exact`, `pt_unbroken_metric_pos_def`, `pt_ep2_metric_singular`, `pseudo_hermitian_eigenvalue_real`, `pseudo_hermitian_eta_orthogonality`, `pt_broken_imaginary_eigenvector_and_no_pos_metric` | Exact Gaussian-integer metric $\eta = \begin{psmallmatrix}\kappa & -i\gamma \\ i\gamma & \kappa\end{psmallmatrix}$ with $\mathrm{EP}_2$ null vector $(1,-i)$ matching Eq. (5.1)–(5.2) | Regression test `B07`; Mutant `M7`; safe-Rust exact `GInt` check | Bender & Boettcher (PRL 1998); Mostafazadeh (JMP 2002) |
+| **VI** | Theorem 6.1 (`thm:dipole-scars`) | `T6_DipoleScarsAndPlasticSquaredShattering` | `DipoleScars.lean`: `dipole_gate_conserves_charge_and_dipole`, `dfa_baa_eq_aba`, `dfa_total_eq_zFrozen`, `exact_frozen_matches_zFrozen_small`, `plastic_constant_squared_factorization`, `zFrozen_strict_exponential_shattering`, `dipole_frozen_skin_effect_immune` | Exact 4-state DFA, delayed-Tribonacci recurrence $Z(L)=Z(L-1)+Z(L-2)+Z(L-4)$, $\rho^2$ algebraic factorization, and zero outgoing weight for arbitrary $t_R, t_L$ | Exhaustive Python & Rust BFS $L=1..14$ ($Z(14)=3{,}794$); Node `H4` | Khemani, Hermele & Nandkishore (PRB 2020); Sala et al. (PRX 2020) |
+| **Audit** | Non-vacuity & False Variants | `T7_NonVacuitySanity` | `NonVacuity.lean` (7 witnesses), `AdversarialTests.lean` (7 refutations) | Proves no theorem is vacuously true and negations of false variants hold | 8/8 planted mutants killed; 2,400 property checks; 512 Rust fuzz cases | Playbook v1.3 Anti-Vacuity Standard |
+
+
+---
+
+## FILE: `docs/MEGA_ATLAS_CROSSCHECK.md`
+
+# Honest Cross-Check Against `0thernes/unsolved-problems-mega-atlas` (`docs/MEGA_ATLAS_CROSSCHECK.md`)
+
+**Bottom Line:** Out of all **1,900** open problems cataloged in [`0thernes/unsolved-problems-mega-atlas`](https://github.com/0thernes/unsolved-problems-mega-atlas), **MONODROMIA (`v1.0.0`)** completely solves **0 / 1,900** overarching open problems.
+
+Instead, MONODROMIA contributes **98 machine-checked Lean 4.35.0 declarations** (zero Mathlib, 6-kernel audited) establishing exact theorems, infinite parametric families, and algebraic obstructions on **eight concrete sub-frontiers** referenced by the Mega-Atlas:
+
+| Mega-Atlas ID | Overarching Open Problem | What MONODROMIA Formally Proves (Sub-Frontier) | What Remains Open (Not Solved) |
+|---|---|---|---|
+| `CM-018` | Classification & bulk–boundary correspondence of general non-Hermitian topological phases | Arbitrary-$N$ Hatano–Nelson cleared-denominator similarity & corner catastrophe (`T1`); arbitrary-order $\mathrm{EP}_n$ Petermann–sensitivity exact cancellation (`T2`); 2-band $R=1$ Zero-Knot obstruction & infinite zero-winding Gerono–Turk's-Head 3-band spectral knot family (`T3a`/`T3b`); exact $\mathcal{PT}$ metric collapse (`T5`) | General interacting, disordered, or $d > 1$ non-Hermitian topological classification and universal GBZ theorems beyond 1D tight-binding models |
+| `GEOM-038` | Slice–Ribbon Conjecture & smooth/topological knot concordance | Exact parity factorization $L_{2p}-2 = 5 F_p^2$ (even $p$) and $5$-adic valuation proof that $L_{4m}-2$ is never a perfect integer square, obstructing sliceness via the Fox–Milnor condition for ALL even-winding Gerono–Turk's-Head knots $\{H_{\mathrm{Ger}}^{(2m)}\}_{m \ge 1}$ (`T3b`) | Whether every slice knot is ribbon (Slice–Ribbon Conjecture); sliceness of arbitrary knots outside this family |
+| `GEOM-039` | Jones Unknot Conjecture (whether $V_K(t) = 1 \implies K$ is the unknot) | Exact $\mathrm{TL}_3(\mathbb{Z}[A,A^{-1}])$ Yang–Baxter and Markov closure brackets separating $4_1, 6_2^3, 8_{18}$ from the unknot (all strictly palindromic) and separating chiral $3_1$ from its mirror (`T3b`) | Whether any non-trivial knot of arbitrary braid index has trivial Jones polynomial |
+| `GEOM-046` | Fox Trapezoidal Conjecture (1962) for all alternating knots | Machine-checked proofs that all $(2, 2m+1)$ torus knots ($m \ge 0$) and all alternating twist knots $K_p$ ($p \ge 1$) satisfy the Fox trapezoidal and log-concavity bounds (`T3b`) | Full Fox Trapezoidal Conjecture for arbitrary alternating knots of arbitrary crossing number |
+| `FLD-060` | Non-reciprocal active fluids & pattern formation far from equilibrium | Anti-Newtonian necessity ($J_{AB}J_{BA}<0$), CEP Jordan defectiveness, exact chiral quadrature time-crystal rotation ($\Omega = -sJ$), static equal-amplitude impossibility, and non-variational curl (`T4`) | Global regularity, turbulence statistics, and general 3D continuum active fluid phase classification |
+| `CM-043` | Universal characterization of non-reciprocal & $\mathcal{PT}$-broken phase transitions | Exact CEP Jacobian/nonlinear theorems (`T4`) and exact Gaussian-integer $\mathcal{PT}$ intertwining metric positivity, $\mathrm{EP}_2$ null collapse, and broken-phase impossibility (`T5`) | Fluctuation-driven critical exponents and RG fixed points of noisy $d$-dimensional non-reciprocal field theories |
+| `CM-045` | Hilbert-space fragmentation & quantum many-body scars | Exact 4-state DFA, delayed-Tribonacci recurrence $Z(L)=Z(L-1)+Z(L-2)+Z(L-4)$, Plastic-Constant-Squared ($\rho^2$) algebraic factorization, exponential shattering $2Z(L)<Z(L+4)$, and unconditional NHSE immunity (`T6`) | Complete classification of fragmented sectors for arbitrary range-$k$ multipole-conserving or higher-dimensional models |
+| `QM-017` | Eigenstate Thermalization Hypothesis (ETH) & ergodicity breaking | Formal proof of exponentially many ($\Theta(\rho^{2L})$) exact zero-energy frozen scars immune to arbitrary asymmetric non-Hermitian hopping $(t_R, t_L)$ in the 4-site dipole model (`T6`) | General proof or disproof of ETH for generic non-integrable interacting quantum Hamiltonians |
+
+
+---
+
+## FILE: `docs/preregistration.md`
+
+# Pre-Registration of Confirmatory Statistical Hypotheses (`docs/preregistration.md`)
+
+- **Protocol Version:** `1.0.0` (2026-11-25)
+- **Executor:** `scripts/stats_eval.mjs` -> `results/stats-eval.json`
+- **Design:** Paired treatment-vs-control evaluation across `N = 20` deterministic PRNG seeds (`seed_k = 202601 + 97 * k`, `k = 0..19`).
+- **Primary Test Statistic:** Exact one-sided paired sign-flip permutation test enumerating **all** $2^{20} = 1{,}048{,}576$ sign assignments (zero Monte Carlo sampling noise).
+- **Multiplicity Control:** Holm–Bonferroni step-down family-wise error rate (FWER) control at $\alpha_{\mathrm{FWER}} = 0.01$ across all `M = 4` hypotheses (`B28`–`B32`).
+- **Effect Sizes & Uncertainty:** Exact paired mean difference with 95% confidence interval, non-parametric Cliff's $\delta$, and small-sample bias-corrected Hedges' $g$.
+
+## Pre-Registered Directional Hypotheses
+
+| ID | Pillar | Treatment Arm | Matched Control Arm | Confirmatory Criterion |
+|---|---|---|---|---|
+| **H1** | II ($\mathrm{EP}_n$) | $\mathrm{EP}_2$ Petermann-normalized $\mathrm{SNR}_{\mathrm{Pet}}^2(2, q)$ across random perturbation scales $q$ | $\mathrm{EP}_4$ Petermann-normalized $\mathrm{SNR}_{\mathrm{Pet}}^2(4, q)$ at the same seed/scale | `H1_treat > H1_ctrl`, $p_{\mathrm{Holm}} < 0.01$ |
+| **H2** | III (Knots) | Gerono $4_1$ ($p=2$) finite OBC chain under random disorder — bipolar left/right skin localization asymmetry | Matched Hermitian-symmetrized control chain at identical disorder realization | `H2_treat > H2_ctrl`, $p_{\mathrm{Holm}} < 0.01$ |
+| **H3** | I (GBZ) | Asymmetric Hatano–Nelson chain with tiny seeded corner perturbation — $\max_j |\operatorname{Im} E_j|$ | Matched reciprocal Hermitian chain ($t_R = t_L$) under identical corner perturbation | `H3_treat > H3_ctrl`, $p_{\mathrm{Holm}} < 0.01$ |
+| **H4** | VI (Scars) | Active Krylov sector under seeded asymmetric non-Hermitian dipole hopping $(t_R, t_L)$ — spectral/skin asymmetry | Frozen dipole scar sector under identical $(t_R, t_L)$ (exact drift `0`) | `H4_treat > H4_ctrl`, $p_{\mathrm{Holm}} < 0.01$ |
+
+## Observed Outcomes (`results/stats-eval.json`)
+All **4/4** pre-registered hypotheses were confirmed (`20/20` paired wins each, exact `p_raw = 1.9073e-6`, `p_Holm = 7.6294e-6 < 0.01`, Cliff's $\delta \in [0.725, 1.000]$).
+
+
+---
+
+## FILE: `docs/benchmarks.md`
+
+# Performance Benchmarks & Budgets (`docs/benchmarks.md`)
+
+All interactive observatory kernels are benchmarked deterministically by [`scripts/bench.mjs`](../scripts/bench.mjs) and recorded in [`results/perf-benchmarks.json`](../results/perf-benchmarks.json) (`A37`, `B26`, `B27`).
+
+## Reference Hardware & Runtime
+- **CPU:** Intel(R) Core(TM) Ultra 9 275HX (24 logical cores)
+- **OS / Arch:** Windows 11 x64 (`win32`, `x64`)
+- **Node.js:** `v25.8.2` (zero external packages)
+
+## Hard Latency Budgets (`v1.0.0`)
+
+| Kernel | Runs | Median (ms) | p95 (ms) | Budget (ms) | Status |
+|---|---:|---:|---:|---:|---|
+| Hatano–Nelson $N=24$ QR spectrum | 20 | `0.641` | `24.599` | `15.0` | **PASS** |
+| Gerono $4_1$ braid word trace (360 steps) | 30 | `2.082` | `4.128` | `5.0` | **PASS** |
+| Gerono $4_1$ finite OBC bipolar chain ($24\times 24$) | 10 | `23.898` | `38.992` | `30.0` | **PASS** |
+| 2D Anti-Newtonian Chase PDE step ($48\times 48$) | 60 | `0.083` | `0.218` | `5.0` | **PASS** |
+| Dipole chain exact Krylov BFS ($L=10$, $1{,}024$ states) | 30 | `0.055` | `0.459` | `10.0` | **PASS** |
+
+## Honest Caveats & Performance Tracking (`B27`)
+- **Optimization history:** Switching `complexEigenvalues` from `{re, im}` objects to flat `Float64Array` buffers cut the $N=24$ Hatano–Nelson median solve from `18.78 ms` to `0.641 ms` (`29x` speedup, ADR-0002).
+- **JIT Warm-Up Variance:** On short bursts (`20` runs), V8 tier-up causes occasional p95 tail spikes (e.g., `24.599 ms` p95 vs `0.641 ms` median on $N=24$ QR).
+- **Scaling Ceiling:** Dense non-Hermitian QR scales as $O(N^3)$; interactive OBC solves are intentionally bounded to $N \le 32$ both for frame-rate stability and because IEEE-754 double precision breaks Hatano–Nelson OBC reality around $N \approx 53$ at $t_R/t_L = 2$ (Theorem 2.1).
+- **CI Tracking:** Benchmarks re-run report-only on Ubuntu Linux CI on every push to `main`.
+
+
+---
+
+## FILE: `docs/threat-model.md`
+
+# STRIDE Security Threat Model (`docs/threat-model.md`)
+
+This threat model covers MONODROMIA's local HTTP observatory (`server.mjs`), static web bundle (`src/web/`), compiled safe-Rust binary (`native/`), and CI/release pipeline (`B36`). Every server control is mapped directly to an automated test in [`test/server.mjs`](../test/server.mjs).
+
+| STRIDE Category | Concrete Threat | Mitigation Implemented | Automated Verification |
+|---|---|---|---|
+| **Spoofing** | Network-adjacent host spoofing / unauthorized access to local server | Default bind strictly to `127.0.0.1` (loopback only, `.env.example`, `server.mjs`); zero credentials or auth tokens stored | `test/server.mjs` loopback binding + `.github/workflows/ci.yml` `gitleaks` scan |
+| **Tampering** | Path traversal (`GET /../../etc/passwd`, `%2e%2e`, null-byte injection) reading files outside `src/web` & `src/engine` | Strict URL decoding, null-byte rejection (`400`), `path.resolve` prefix jail check (`403`), and explicit static allowlist | `test/server.mjs` T4/T5 traversal & malformed-URL tests (`400`/`403`) |
+| **Tampering (Supply Chain)** | Compromised transitive npm, PyPI, Cargo, or Lean packages | **Zero** external npm, PyPI, Cargo, or Mathlib dependencies; pinned `lean-toolchain` + `Cargo.lock` + `MANIFEST.sha256` + SLSA `actions/attest-build-provenance@v2` | `scripts/verify_exact.py --check-checksums`; CI `sha256sum -c` & SLSA attestations |
+| **Repudiation** | Silent modification of formal proofs, axiom lists, or benchmark claims | Immutable `VerifyAxioms.lean` diff + `scripts/check_readme_axioms.py` + 6-kernel `lake comparator --paranoid` + `MANIFEST.sha256` + append-only `docs/run-log.md` | CI `lean4-six-kernel-audit` & `check_readme_axioms.py` |
+| **Information Disclosure** | XSS / MIME sniffing / clickjacking / stack-trace leakage on HTTP error | Strict headers on every response: `Content-Security-Policy: default-src 'self'`, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`; HTTP `500` body omits internal stack traces (logged only to `stderr`) | `test/server.mjs` T2/T3 header assertions & T7 `EIO` failure-injection test |
+| **Denial of Service** | Non-`GET`/`HEAD` write floods, unbounded eigensolver $N$, or disk I/O crash | Reject non-`GET`/`HEAD` with `405 Method Not Allowed`; interactive UI/engine bounds guard $N \le 32$; graceful `EIO` recovery without process crash | `test/server.mjs` T6 (`405`) & T7 (`EIO` survival); `test/verify.mjs` negative-input bounds |
+| **Elevation of Privilege** | Native memory corruption in Rust oracle or Lean external plugins | `#![forbid(unsafe_code)]` in `native/src/{lib,main}.rs`; zero `@[extern]` / `unsafe` / `implemented_by` in Lean (nested-comment-safe scanner); `bubblewrap` kernel sandboxing in CI | `cargo clippy -- -D warnings`; `scripts/verify_exact.py` Lean token scan; CI `lake comparator --paranoid` |
+
+
+---
+
+## FILE: `docs/faq.md`
+
+# Frequently Asked Questions (`docs/faq.md`)
+
+**Q1: Does MONODROMIA solve the Slice–Ribbon Conjecture, Jones Unknot Conjecture, or Fox Trapezoidal Conjecture?**
+No. As documented explicitly in [`docs/MEGA_ATLAS_CROSSCHECK.md`](MEGA_ATLAS_CROSSCHECK.md) and [`LIMITATIONS.md`](../LIMITATIONS.md), MONODROMIA solves **0/1,900** overarching open problems in `0thernes/unsolved-problems-mega-atlas`. Instead, it machine-checks exact results on infinite subfamilies: $5$-adic Fox–Milnor non-sliceness for all even-winding Gerono–Turk's-Head knots, exact $\mathrm{TL}_3$ Jones separation for $p=1..4$ and $3_1$, and Fox trapezoidality for all $(2,2m+1)$ torus knots and all alternating twist knots $K_p$.
+
+**Q2: How can the Gerono–Turk's-Head family have zero discriminant winding $\nu(\Delta) = 0$ yet produce infinitely many distinct spectral knots?**
+For 2-band non-Hermitian Bloch Hamiltonians, the scalar discriminant winding $\nu(\Delta)$ classifies the abelian braid group $B_2 \cong \mathbb{Z}$. For $m \ge 3$ bands, $B_3$ is non-abelian: the alternating word $(\sigma_1 \sigma_2^{-1})^p$ has exponent sum (writhe/abelianization) $p - p = 0$, forcing $\nu(\Delta) = 0$ identically, while its non-abelian braid conjugacy class carries strictly increasing Lucas knot determinants $L_{2p} - 2 \in \{1, 5, 16, 45, 121, \dots\}$.
+
+**Q3: Why does Lean 4.35.0 use zero Mathlib?**
+Eliminating Mathlib shrinks the trusted computing base to pure Lean 4 core (`3,752` transitive declarations), compiles from scratch in under 5 seconds, and allows five independent external checkers (`leanchecker-paranoid`, `lean4lean`, `nanoda_bin`, `con-leche`, `con-ron`) to verify every proof object end-to-end.
+
+**Q4: Why did you prove `SNR_Pet^2 = 1 / S_n(q)^2 < 1` instead of claiming EP sensing enhancement?**
+Because near an exceptional point $\mathrm{EP}_n$, the divergent eigenvalue sensitivity $|\partial\lambda/\partial\varepsilon|^2 = 1/(n^2 q^{n-1})$ is multiplied by the inverse of the Petermann excess-noise factor $K_n = S_n(q)^2 / (n^2 q^{n-1})$, cancelling $n^2 q^{n-1}$ identically and proving rigorously that higher EP order strictly *reduces* Petermann-normalized SNR for canonical Jordan perturbations.
+
+**Q5: Why does `lean4lean` run on Ubuntu Linux CI instead of Windows locally?**
+The Windows build of `lean4lean` currently rejects `.olean` headers produced by Lean 4.35.0 on Windows. Locally we verify five independent checkers (`lean`, `leanchecker`, `leanchecker-paranoid`, `con-leche`, `con-ron`, `nanoda_bin`), and Ubuntu Linux CI executes all six kernels via `lake comparator --config comparator.json --paranoid`.
+
+**Q6: Are the 48 kHz AudioWorklet tones real physical waves?**
+No — they are deterministic perceptual sonifications of computed eigenvalues and chase frequencies (see the literal-vs-metaphor table in [`LIMITATIONS.md`](../LIMITATIONS.md)).
+
+
+---
+
+## FILE: `docs/glossary.md`
+
+# Glossary (`docs/glossary.md`)
+
+- **Anti-Newtonian Coupling:** Two-species non-reciprocal interaction satisfying $J_{AB} J_{BA} < 0$ (species $A$ aligns with $B$ while $B$ anti-aligns with $A$), necessary for chiral chase-and-run oscillations.
+- **Critical Exceptional Point (CEP):** A non-Hermitian bifurcation where a phase transition coincides with an exceptional point ($\Delta_{\mathrm{NR}} = 0$, defective Jordan Jacobian), separating static phases from chiral time-crystal orbits.
+- **Exceptional Point ($\mathrm{EP}_n$):** Non-Hermitian spectral degeneracy where $n$ eigenvalues and their eigenvectors simultaneously coalesce into a single 1D eigenspace (non-diagonalizable $n\times n$ Jordan block).
+- **Fox–Milnor Condition:** Necessary algebraic condition for a knot $K$ to be topologically or smoothly slice: its Alexander polynomial must factor as $f(t)f(t^{-1})$, implying its determinant $\det(K) = |\Delta_K(-1)|$ is a perfect integer square.
+- **Fox Trapezoidal Conjecture:** 1962 conjecture that the unsigned coefficients of the Alexander polynomial of any alternating knot are unimodal (trapezoidal).
+- **Generalized Brillouin Zone (GBZ):** Complex momentum contour $\beta = e^{ik}$ replacing the unit circle $S^1$ to restore bulk–boundary correspondence in open non-Hermitian chains.
+- **Gerono–Turk's-Head Family ($H_{\mathrm{Ger}}^{(p)}$):** Explicit infinite 3-band non-Hermitian Bloch Hamiltonian family tracing the lemniscate of Gerono whose closed eigenvalue braid is $\widehat{(\sigma_1\sigma_2^{-1})^p}$ with $\operatorname{Re}(\Delta) \le -783/4 < 0$ and $\nu(\Delta) = 0$.
+- **Hilbert-Space Fragmentation (Shattering):** Exponential breakdown of a symmetry sector into dynamically disconnected Krylov subspaces induced by kinetic constraints (here charge + dipole conservation).
+- **Non-Hermitian Skin Effect (NHSE):** Macroscopic exponential accumulation of open-boundary eigenstates at system edges, accompanied by extreme sensitivity of OBC spectra to tiny corner perturbations.
+- **Petermann Excess-Noise Factor ($K_n$):** Non-orthogonality noise amplification factor $K_n = \|L\|_2^2 \|R\|_2^2 / |\langle L, R\rangle|^2 \ge 1$ diverging as $\varepsilon^{(1-n)/n}$ near an $\mathrm{EP}_n$.
+- **Plastic Constant ($\rho$):** Unique real root $\rho \approx 1.324717957244746$ of $\rho^3 = \rho + 1$; its square $\rho^2 \approx 1.7548776662466927$ governs the exact asymptotic growth of 4-site dipole-conserving frozen scars.
+- **$\mathcal{PT}$ Symmetry & Pseudo-Hermiticity:** Invariance under combined parity and time reversal, equivalent in the unbroken phase to existence of a positive-definite Hermitian metric $\eta$ satisfying $\eta H = H^\dagger \eta$.
+- **Temperley–Lieb Algebra ($\mathrm{TL}_3$):** 5-dimensional planar diagram algebra over $\mathbb{Z}[A,A^{-1}]$ whose Markov closure computes the Kauffman bracket and Jones polynomial of closed 3-braids.

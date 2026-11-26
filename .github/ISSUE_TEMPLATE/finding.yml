@@ -1,0 +1,35 @@
+name: Mathematical Finding, Counterexample or Erratum
+description: Report a mathematical counterexample, statement-fidelity mismatch, citation issue, or verification gap
+labels: ["error"]
+body:
+  - type: dropdown
+    id: finding_class
+    attributes:
+      label: Finding Class (10-Class Taxonomy)
+      options:
+        - error
+        - conflict
+        - hole
+        - blindspot
+        - gap
+        - concern
+        - dilemma
+        - problem
+        - issue
+        - bug
+    validations:
+      required: true
+  - type: input
+    id: target
+    attributes:
+      label: Claim ID / Theorem / File Path
+      placeholder: "e.g., C4 / Theorem 4.3 / lean/MonodromiaProofs/SpectralKnots.lean"
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence or Counterexample
+      description: Provide exact algebraic derivation, failing test case, or Lean snippet.
+    validations:
+      required: true

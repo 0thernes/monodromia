@@ -1,0 +1,54 @@
+{
+  "version": "1.0.0",
+  "timestampUtc": "2026-11-26T02:41:14.140Z",
+  "hardware": {
+    "platform": "win32",
+    "arch": "x64",
+    "nodeVersion": "v25.8.2",
+    "cpuModel": "Intel(R) Core(TM) Ultra 9 275HX",
+    "cpuCount": 24
+  },
+  "allWithinBudget": true,
+  "benchmarks": [
+    {
+      "name": "Hatano-Nelson N=24 QR spectrum",
+      "runs": 20,
+      "medianMs": 0.641,
+      "p95Ms": 24.599,
+      "budgetMs": 15,
+      "withinBudget": true
+    },
+    {
+      "name": "Gerono 4_1 braid word trace (360 steps)",
+      "runs": 30,
+      "medianMs": 2.082,
+      "p95Ms": 4.128,
+      "budgetMs": 5,
+      "withinBudget": true
+    },
+    {
+      "name": "Gerono 4_1 finite OBC bipolar chain (8 cells, 24x24)",
+      "runs": 10,
+      "medianMs": 23.898,
+      "p95Ms": 38.992,
+      "budgetMs": 30,
+      "withinBudget": true
+    },
+    {
+      "name": "2D Anti-Newtonian Chase PDE step (48x48)",
+      "runs": 60,
+      "medianMs": 0.083,
+      "p95Ms": 0.218,
+      "budgetMs": 5,
+      "withinBudget": true
+    },
+    {
+      "name": "Dipole chain exact Krylov BFS (L=10, 1024 states)",
+      "runs": 30,
+      "medianMs": 0.055,
+      "p95Ms": 0.459,
+      "budgetMs": 10,
+      "withinBudget": true
+    }
+  ]
+}

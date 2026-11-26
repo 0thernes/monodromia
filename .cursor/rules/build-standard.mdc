@@ -1,0 +1,10 @@
+---
+description: Enforce MONODROMIA canonical agent rules, Build Standard v1.2.0, and zero-sorry Lean 4.35.0 standards
+alwaysApply: true
+---
+
+Follow `AGENTS.md` in the repository root as the canonical specification for MONODROMIA (`v1.0.0`).
+- Author is strictly `Alexander Stephen Donahue` (Independent Researcher, Spokane, WA, USA; ORCID `0009-0006-8168-9648`; never claim an LLC entity).
+- Never introduce `sorry`, `admit`, `native_decide`, `unsafe`, or custom `axiom` declarations in sorry-free Lean files.
+- Commit directly to `main` (no PR workflows, no branch protection, no commit/tag signing, no git hooks).
+- Run `npm run verify:all`, `python scripts/verify_exact.py --check-checksums`, and `python scripts/check_readme_axioms.py` after any code or theorem change.

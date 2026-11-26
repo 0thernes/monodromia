@@ -1,0 +1,134 @@
+'Monodromia.HatanoNelsonGBZ.hn_obc_imaginary_gauge_similarity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Monodromia.HatanoNelsonGBZ.hn_obc_matrix_similarity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Monodromia.HatanoNelsonGBZ.gauge_exponential_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Monodromia.HatanoNelsonGBZ.hn_obc_zero_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Monodromia.HatanoNelsonGBZ.hn_obc_zero_odd' depends on axioms: [propext, Quot.sound]
+'Monodromia.HatanoNelsonGBZ.hn_dual_corner_det3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Monodromia.HatanoNelsonGBZ.hn_dual_corner_det4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Monodromia.HatanoNelsonGBZ.hn_exponential_corner_catastrophe' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Monodromia.HatanoNelsonGBZ.hn_threshold_strict_exponential_decay' depends on axioms: [propext, Quot.sound]
+'Monodromia.HatanoNelsonGBZ.hn_pbc_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Monodromia.ExceptionalPoints.nilpShift_pow_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Monodromia.ExceptionalPoints.ep_nilpotent_order_n' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Monodromia.ExceptionalPoints.ep_nilpotent_sharp_corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Monodromia.ExceptionalPoints.jordanEP_matVec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Monodromia.ExceptionalPoints.ep_eigenspace_strictly_1d' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Monodromia.ExceptionalPoints.epPerturbed_matVec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Monodromia.ExceptionalPoints.ep_puiseux_right_eigenvector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Monodromia.ExceptionalPoints.ep_puiseux_left_eigenvector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Monodromia.ExceptionalPoints.ep_biorthogonal_inner_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Monodromia.ExceptionalPoints.ep_right_vec_normSq' depends on axioms: [propext, Quot.sound]
+'Monodromia.ExceptionalPoints.ep_left_vec_normSq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Monodromia.ExceptionalPoints.geomSum_gt_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Monodromia.ExceptionalPoints.ep_petermann_snr_strictly_decreasing_in_order' depends on axioms: [propext, Quot.sound]
+'Monodromia.ExceptionalPoints.ep_petermann_snr_strictly_below_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Monodromia.ExceptionalPoints.ep_petermann_exact_cancellation_bridge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Monodromia.SpectralKnots.two_band_hopping_range_sharp_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Monodromia.SpectralKnots.two_band_nearest_neighbor_no_knot' depends on axioms: [propext, Quot.sound]
+'Monodromia.SpectralKnots.two_band_trefoil_cinquefoil_thresholds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Monodromia.SpectralKnots.gerono_universal_gap_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Monodromia.SpectralKnots.gerono_universal_gap_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Monodromia.SpectralKnots.gerono_exact_discriminant_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Monodromia.SpectralKnots.gerono_half_plane_discriminant_barrier' depends on axioms: [propext, Quot.sound]
+'Monodromia.SpectralKnots.burau_yang_baxter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Monodromia.SpectralKnots.burau_inverses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Monodromia.SpectralKnots.lucas_eq_fib_sum' depends on axioms: [propext, Quot.sound]
+'Monodromia.SpectralKnots.gerono_burau_pow_fib' depends on axioms: [propext, Quot.sound]
+'Monodromia.SpectralKnots.gerono_burau_det_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Monodromia.SpectralKnots.gerono_knot_determinant_lucas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Monodromia.SpectralKnots.fib_pos' depends on axioms: [propext, Quot.sound]
+'Monodromia.SpectralKnots.lucas_pos' depends on axioms: [propext, Quot.sound]
+'Monodromia.SpectralKnots.gerono_knot_determinant_strictly_increasing' depends on axioms: [propext, Quot.sound]
+'Monodromia.SpectralKnots.gerono_infinite_family_pairwise_distinct' depends on axioms: [propext, Quot.sound]
+'Monodromia.SpectralKnots.lucas_fib_quadratic_identities' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Monodromia.SpectralKnots.lucas_double_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Monodromia.SpectralKnots.gerono_det_parity_factorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Monodromia.SpectralKnots.five_mul_sq_ne_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Monodromia.SpectralKnots.gerono_even_not_fox_milnor_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Monodromia.SpectralKnots.tl3_yang_baxter_and_inverses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Monodromia.SpectralKnots.tl3_gerono_jones_polynomials' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Monodromia.SpectralKnots.tl3_trefoil_chiral_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Monodromia.SpectralKnots.fox_trapezoidal_torus_2_odd' depends on axioms: [propext, Quot.sound]
+'Monodromia.SpectralKnots.fox_trapezoidal_all_twist_knots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Monodromia.NonReciprocalCEP.nr_reciprocal_no_cep_oscillation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Monodromia.NonReciprocalCEP.nr_cep_jordan_defective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Monodromia.NonReciprocalCEP.nr_chiral_requires_anti_newtonian' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Monodromia.NonReciprocalCEP.nr_chiral_quadrature_time_crystal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Monodromia.NonReciprocalCEP.nr_chiral_twin_asymmetry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Monodromia.NonReciprocalCEP.nr_equal_amp_static_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Monodromia.NonReciprocalCEP.nr_static_radial_energy_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Monodromia.NonReciprocalCEP.nr_no_lyapunov_gradient_potential' depends on axioms: [propext, Quot.sound]
+'Monodromia.PTSymmetryMetric.pt_metric_intertwining' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Monodromia.PTSymmetryMetric.pt_metric_quadForm_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Monodromia.PTSymmetryMetric.pt_unbroken_metric_pos_def' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Monodromia.PTSymmetryMetric.pt_ep2_metric_singular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Monodromia.PTSymmetryMetric.pseudo_hermitian_eigenvalue_real' depends on axioms: [propext, Quot.sound]
+'Monodromia.PTSymmetryMetric.pseudo_hermitian_eta_orthogonality' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Monodromia.PTSymmetryMetric.pt_broken_imaginary_eigenvector_and_no_pos_metric' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Monodromia.DipoleScars.dipole_gate_conserves_charge_and_dipole' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Monodromia.DipoleScars.dfa_baa_eq_aba' does not depend on any axioms
+'Monodromia.DipoleScars.dfa_total_eq_zFrozen' depends on axioms: [propext, Quot.sound]
+'Monodromia.DipoleScars.exact_frozen_matches_zFrozen_small' depends on axioms: [propext]
+'Monodromia.DipoleScars.plastic_constant_squared_factorization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Monodromia.DipoleScars.zFrozen_pos_and_mono' depends on axioms: [propext, Quot.sound]
+'Monodromia.DipoleScars.zFrozen_strict_exponential_shattering' depends on axioms: [propext, Quot.sound]
+'Monodromia.DipoleScars.dipole_frozen_skin_effect_immune' depends on axioms: [propext]
+'Monodromia.NonVacuity.nonvac_pillar1_hatano_nelson' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Monodromia.NonVacuity.nonvac_pillar2_exceptional_points' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Monodromia.NonVacuity.nonvac_pillar3_spectral_knots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Monodromia.NonVacuity.nonvac_pillar4_nonreciprocal_cep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Monodromia.NonVacuity.nonvac_pillar5_pt_symmetry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Monodromia.NonVacuity.nonvac_pillar6_dipole_scars' depends on axioms: [propext, Quot.sound]
+'Monodromia.NonVacuity.nonvac_all_pillars' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Monodromia.AdversarialTests.refute_symmetric_hatano_decay' does not depend on any axioms
+'Monodromia.AdversarialTests.refute_ep_snr_exceeds_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Monodromia.AdversarialTests.refute_nearest_neighbor_trefoil' depends on axioms: [propext, Quot.sound]
+'Monodromia.AdversarialTests.refute_fig8_is_unknot_or_slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Monodromia.AdversarialTests.refute_reciprocal_cep_oscillation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Monodromia.AdversarialTests.refute_broken_pt_positive_metric' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Monodromia.AdversarialTests.refute_active_dipole_frozen' depends on axioms: [propext]
+'Monodromia.Palomar.t1_hatano_nelson_gbz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Monodromia.Palomar.t2_exceptional_point_petermann' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Monodromia.Palomar.t3a_spectral_knot_obstruction_and_gerono_barrier' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Monodromia.Palomar.t3b_burau_lucas_jones_and_fox_trapezoidal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Monodromia.Palomar.t4_non_reciprocal_cep_and_chiral_matter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Monodromia.Palomar.t5_pt_symmetry_and_pseudo_hermitian_metric' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Monodromia.Palomar.t6_dipole_scars_and_plastic_squared_shattering' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Monodromia.Palomar.t7_non_vacuity_sanity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Monodromia.Palomar.prove_all_monodromia_theorems' depends on axioms: [propext, Classical.choice, Quot.sound]

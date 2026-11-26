@@ -1,0 +1,11 @@
+version = 1
+
+[[annotations]]
+path = ["src/**", "lean/**", "native/**", "test/**", "examples/**", "scripts/**", "server.mjs", "justfile", "package.json", "pyproject.toml", "jsconfig.json"]
+SPDX-FileCopyrightText = "2026 Alexander Stephen Donahue"
+SPDX-License-Identifier = "Apache-2.0"
+
+[[annotations]]
+path = ["paper/**", "docs/**", "dist/**", "data/**", "results/**", "*.md", "CITATION.cff", "llms.txt", "llms-full.txt", "MANIFEST.sha256", "VERSION"]
+SPDX-FileCopyrightText = "2026 Alexander Stephen Donahue"
+SPDX-License-Identifier = "CC-BY-4.0"

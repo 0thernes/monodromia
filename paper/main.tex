@@ -1,0 +1,472 @@
+% SPDX-License-Identifier: CC-BY-4.0
+% Copyright (c) 2026 Alexander S. Donahue
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage[section]{placeins}
+\usepackage{xcolor}
+\usepackage{url}
+\def\UrlBreaks{\do\/\do\-\do\_\do\.}
+\usepackage{enumitem}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=teal!60!black,urlcolor=blue!60!black]{hyperref}
+\usepackage[nameinlink,capitalise]{cleveref}
+
+\numberwithin{equation}{section}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\PT}{\mathcal{PT}}
+\newcommand{\TL}{\mathrm{TL}}
+\newcommand{\SNR}{\mathrm{SNR}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\RePart}{\operatorname{Re}}
+\newcommand{\ImPart}{\operatorname{Im}}
+\newcommand{\code}[1]{{\ttfamily\footnotesize\def\_{\textunderscore\penalty0\hskip0pt}\def\/{/\penalty0\hskip0pt}#1}}
+\emergencystretch=5em
+
+\title{\Large\bfseries MONODROMIA: Machine-Checked Non-Hermitian Spectral Knots, Higher-Order Exceptional-Point Petermann Cancellation, Generalized Brillouin Zone Collapse, Non-Reciprocal Critical Matter, and Plastic-Squared Dipole Scars}
+
+\author{
+  Alexander Stephen Donahue\thanks{Independent Researcher (project handle \texttt{0thernes}), Spokane, WA, USA. Email: \href{mailto:0_0@0thernes.art}{\texttt{0\_0@0thernes.art}}. ORCID: \href{https://orcid.org/0009-0006-8168-9648}{\texttt{0009-0006-8168-9648}}. Source code, zero-Mathlib Lean~4 proofs, native Rust oracle, claim ledger, and preregistration: \url{https://github.com/0thernes/monodromia}. Live 3D WebGL2 + 48\,kHz AudioWorklet observatory and Lean~4 blueprint: \url{https://0thernes.github.io/monodromia/}.}\\[0.35em]
+  \normalsize Independent Researcher, Spokane, WA, USA
+}
+
+\date{November 25, 2026 (Version 1.0.0)}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+We present \textbf{MONODROMIA} (\code{v1.0.0}), an open formal mathematics and computational physics framework (zero-dependency Node.js, safe Rust, and exact Python) paired with a live 3D WebGL2 and 48\,kHz AudioWorklet observatory. It unifies six coupled non-Hermitian and topological phenomena: (I)~arbitrary-$N$ Hatano--Nelson generalized Brillouin zone (GBZ) collapse and corner catastrophe; (II)~arbitrary-order exceptional-point ($\mathrm{EP}_n$) Puiseux monodromy and exact Petermann signal-to-noise cancellation; (III)~the infinite $3$-band Gerono spectral-knot and Borromean-link family with zero discriminant winding, a Lucas knot determinant tower, $5$-adic Fox--Milnor non-sliceness, and exact Temperley--Lieb Jones polynomials; (IV)~anti-Newtonian critical exceptional points (CEPs) and chiral quadrature time crystals; (V)~$\PT$-symmetric pseudo-Hermitian metric collapse at $\mathrm{EP}_2$; and (VI)~dipole-conserving Hilbert-space shattering governed by the squared Plastic constant $\rho^2 \approx 1.754878$ with unconditional immunity against the non-Hermitian skin effect.
+
+All mathematical theorems are formally machine-checked in pure Lean~4 (\code{v4.35.0}, zero Mathlib, \code{autoImplicit = false}, zero \code{sorry}, zero \code{native\_decide}) across $98$ exported declarations strictly within the standard axioms \code{[propext, Classical.choice, Quot.sound]} (zero custom axioms), audited by an isolated \code{Spec}/\code{Challenge}/\code{Solution} contract across independent kernels (\code{lean}, \code{leanchecker}, \code{leanchecker-\allowbreak paranoid}, \code{con-leche}, \code{con-ron}, \code{nanoda\_bin}, and sandboxed $6$-kernel \code{lake comparator} in CI), cross-checked against a pure-Rust safe engine (\code{\#![forbid(unsafe\_code)]}, $512$ fuzz cases), an exact arbitrary-precision Python \code{Fraction} oracle, $8/8$ killed planted mutants, $2{,}400$ seeded property checks, and a pre-registered $20$-seed confirmatory study confirming $4/4$ hypotheses via exact paired sign-flip permutation over all $2^{20}$ assignments (Holm--Bonferroni $p_{\mathrm{Holm}} = 7.63\times 10^{-6}$, Cliff's $\delta \in [0.725, 1.000]$).
+\end{abstract}
+
+\medskip
+\noindent\textbf{Keywords:} non-Hermitian topology; spectral knots; exceptional points; Petermann factor; generalized Brillouin zone; non-reciprocal phase transitions; $\PT$ symmetry; Hilbert-space fragmentation; Fox--Milnor condition; Fox trapezoidal conjecture; Lean~4 verification.
+
+\smallskip
+\noindent\textbf{MSC 2020:} 47A75; 57K10; 57K14; 81Q12; 82C26; 68V20.
+
+\tableofcontents
+
+% =====================================================================
+\section{Introduction, Epistemic Scope, and Claims Summary}
+\label{sec:intro}
+% =====================================================================
+
+Hermiticity ($H = H^\dagger$) guarantees real eigenvalues, orthogonal eigenstates, and spectral stability under boundary perturbations. Relaxing Hermiticity to non-reciprocal hopping, balanced gain and loss, or open dissipation unlocks qualitatively distinct mathematical structures surveyed in~\cite{ashida2020,bergholtz2021}: the non-Hermitian skin effect (NHSE) and generalized Brillouin zone (GBZ) breakdown of conventional bulk--boundary correspondence~\cite{hatano1996,yao2018,okuma2020,zhang2020}; non-diagonalizable Jordan exceptional points ($\mathrm{EP}_n$) with $n$-th-root Puiseux monodromy and divergent Petermann noise~\cite{petermann1979,heiss2012,hodaei2017,langbein2018,lau2018}; complex-energy eigenvalue braiding into Artin braids, knots, and links~\cite{wojcik2020,hu2021knots,wang2021braiding,patil2022,li2021response}; non-reciprocal critical exceptional points (CEPs) driving chase-and-run chiral phases~\cite{fruchart2021}; pseudo-Hermitian $\PT$-symmetric metrics~\cite{bender1998,mostafazadeh2002}; and kinetic constraints that shatter Hilbert space into exponentially many dynamically disconnected Krylov sectors~\cite{khemani2020,sala2020}.
+
+Across these six areas, algebraic obstructions and exact cancellation laws are frequently argued heuristically or demonstrated only at $n = 2$ or numerically on small lattices, where IEEE-754 floating-point roundoff can itself trigger artificial NHSE spectral collapse~\cite{okuma2020}. In \textbf{MONODROMIA} (\code{v1.0.0}), we derive exact integer, polynomial, and rational certificates across all six pillars, formalize every theorem in zero-Mathlib Lean~4.35.0~\cite{demoura2021}, and pair the formal proofs with a differential safe-Rust engine, an exact Python \code{Fraction} falsifier, pre-registered confirmatory statistics, and a real-time 3D WebGL2 + 48\,kHz AudioWorklet observatory.
+
+\textbf{Epistemic and Priority Scope.} This manuscript is an independent mathematical-physics, formal-verification, and scientific-software preprint; it is \emph{not} a peer-reviewed journal article and makes no claim of empirical discovery of new laws of nature. Foundational non-Hermitian models~\cite{hatano1996,bender1998,mostafazadeh2002,yao2018,okuma2020,zhang2020,wojcik2020,hu2021knots,wang2021braiding,patil2022,fruchart2021,khemani2020,sala2020}, Petermann excess noise and EP sensing analyses~\cite{petermann1979,langbein2018,lau2018}, knot polynomials~\cite{jones1985,kauffman1987,stoimenow2018}, and contemporary analyses of the Fox trapezoidal and Fox--Milnor conditions~\cite{chbili2024,vuong2025} are credited to their original authors. A transparent cross-check against all $1{,}900$ open problems in \code{0thernes/\allowbreak unsolved-\allowbreak problems-\allowbreak mega-\allowbreak atlas} (\code{docs/\allowbreak MEGA\_ATLAS\_CROSSCHECK.md}) establishes honestly that MONODROMIA solves \emph{zero} ($0/1{,}900$) overarching open problems completely; rather, it contributes machine-checked exact theorems, infinite parametric families, and algebraic obstructions on concrete sub-frontiers connected to \code{CM-018}, \code{FLD-060}, \code{GEOM-038}, \code{GEOM-039}, \code{GEOM-046}, \code{CM-043}, \code{CM-045}, and \code{QM-017}. \Cref{tab:claims} separates every claim by exact verification tier.
+
+\begin{table}[ht]
+\centering
+\caption{Numbered Claims Summary Table separating verification tiers explicitly (mapped 1-to-1 with falsification conditions in root \code{CLAIMS.md}).}
+\label{tab:claims}
+\footnotesize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash\hspace{0pt}}p{5.5cm}>{\raggedright\arraybackslash\hspace{0pt}}p{2.6cm}>{\raggedright\arraybackslash\hspace{0pt}}p{4.5cm}@{}}
+\toprule
+ID & Statement Summary & Verification Tier & Primary Artifact \\
+\midrule
+C1 & Arbitrary-$N$ Hatano--Nelson cleared-denominator similarity, Chebyshev parity, $3\times 3$/$4\times 4$ dual-corner bridge, and exponential corner catastrophe (\cref{thm:hn-gbz}) & kernel-checked, exact-rational, numerical & \code{Hatano\allowbreak Nelson\allowbreak GBZ.lean}, 33 \code{Fraction} dets, Rust oracle \\
+C2 & Arbitrary-order $\mathrm{EP}_n$ nilpotency, strict 1D coalescence, cyclic Puiseux eigenvectors, and exact Petermann--sensitivity cancellation $\SNR_{\mathrm{Pet}}^2 = S_n(q)^{-2} < 1$ (\cref{thm:ep-petermann}) & kernel-checked, exact-rational, numerical & \code{Exceptional\allowbreak Points.lean}, 44 \code{Fraction} cases, Mutant M2 \\
+C3 & $2$-band hopping-range Zero-Knot obstruction ($R_{\min}(T(2,2m+1)) = m+1$) and Gerono--Turk's-Head uniform gap $\ge 3$ + half-plane barrier $\RePart(\Delta) \le -783/4 < 0$ (\cref{thm:zero-knot,thm:gerono-barrier}) & kernel-checked, exact-rational, numerical & \code{Spectral\allowbreak Knots.lean}, \code{gerono64Delta} exact poly \\
+C4 & Infinite pairwise-distinct Lucas knot determinant tower $L_{2p}-2$ with $\nu(\Delta) = 0$, $5$-adic Fox--Milnor non-sliceness for all even $p$, exact $\TL_3$ Jones polynomials ($p=1..4$ + $3_1$), and Fox trapezoidal proof for torus \& twist knots (\cref{thm:lucas-fox-milnor,thm:tl3-jones}) & kernel-checked, exact-rational, numerical & \code{Spectral\allowbreak Knots.lean}, Rust exact Burau/\code{TL3}, \code{verify\_exact.py} \\
+C5 & Anti-Newtonian CEP necessity ($J_{AB}J_{BA}<0$), CEP Jordan defectiveness, exact chiral quadrature rotation ($\Omega = -sJ$), static equal-amplitude impossibility, and non-variational curl (\cref{thm:nr-cep}) & kernel-checked, exact-rational, numerical & \code{Non\allowbreak Reciprocal\allowbreak CEP.lean}, 2D Chase PDE engine \\
+C6 & Exact $\PT$-dimer metric $\eta = \begin{psmallmatrix}\kappa & -i\gamma \\ i\gamma & \kappa\end{psmallmatrix}$ intertwining, unbroken positivity, $\mathrm{EP}_2$ null collapse $(1,-i)$, universal pseudo-Hermitian reality, and broken-$\PT$ metric impossibility (\cref{thm:pt-metric}) & kernel-checked, exact-rational, numerical & \code{PTSymmetry\allowbreak Metric.lean}, B07 regression, Mutant M7 \\
+C7 & Dipole conservation, exact delayed-Tribonacci frozen scar DFA, Plastic-Constant-Squared ($\rho^2$) factorization, exponential shattering $2Z(L)<Z(L+4)$, and unconditional NHSE immunity (\cref{thm:dipole-scars}) & kernel-checked, exact-rational, numerical & \code{Dipole\allowbreak Scars.lean}, exact BFS exhaustion $L=1..14$ \\
+C8 & Pre-registered $20$-seed confirmatory study confirming $4/4$ hypotheses via exact $2^{20}$ permutation ($p_{\mathrm{Holm}} = 7.63\times 10^{-6}$) & pre-registered statistical & \code{docs/preregistration.md}, \code{results/stats-eval.json} \\
+C9 & Zero-dependency cross-validated Node + safe-Rust + WebGL2/AudioWorklet observatory meeting all latency budgets & numerical (contract + EIO + fuzz) & \code{test/*.mjs}, \code{native/} (512 fuzz), \code{perf-\allowbreak benchmarks.json} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% =====================================================================
+\section{Pillar I: Hatano--Nelson GBZ Collapse and Corner Catastrophe}
+\label{sec:hn}
+% =====================================================================
+
+Consider the $N$-site squared-amplitude Hatano--Nelson chain~\cite{hatano1996} with right-hopping $r^2$, left-hopping $l^2$ ($r,l \in \Z$), and dual corner couplings $\varepsilon_R$ (site $N-1 \to 0$) and $\varepsilon_L$ (site $0 \to N-1$):
+\begin{equation}
+  H_N(r,l;\varepsilon_R,\varepsilon_L)_{ij}
+  = r^2\,\delta_{j,i+1} + l^2\,\delta_{i,j+1} + \varepsilon_R\,\delta_{i,N-1}\delta_{j,0} + \varepsilon_L\,\delta_{i,0}\delta_{j,N-1}.
+  \label{eq:hn-matrix}
+\end{equation}
+Parameterizing hoppings as $(r^2, l^2)$ avoids square roots inside $\Z$: when $\varepsilon_R = \varepsilon_L = 0$ (open boundary conditions, OBC), the diagonal similarity matrix $D_{aa} = r^{N-1-a} l^a$ conjugates $H_N(r,l;0,0)$ exactly to the real symmetric path matrix $(A_{\mathrm{sym}})_{ij} = rl(\delta_{j,i+1} + \delta_{i,j+1})$, collapsing the spectrum onto $[-2|rl|, 2|rl|]$, whereas periodic boundary conditions ($\varepsilon_R = r^2, \varepsilon_L = l^2$) trace the complex ellipse $E(k) = r^2 e^{ik} + l^2 e^{-ik}$~\cite{yao2018,okuma2020}.
+
+\begin{theorem}[Hatano--Nelson GBZ Similarity and Corner Catastrophe; Pillar~I]
+\label{thm:hn-gbz}
+Formalized in \code{T1\_Hatano\allowbreak Nelson\allowbreak GBZ}: for every chain length $N \ge 1$ and arbitrary integers $r, l, \varepsilon_R, \varepsilon_L, \lambda \in \Z$:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Arbitrary-$N$ Imaginary Gauge Similarity:} $H_N(r,l;0,0)\,D = D\,A_{\mathrm{sym}}$ entrywise for all $0 \le i,j < N$, with exponential localization ratio $D_{a+1,a+1}\,r = D_{a,a}\,l$ (\code{hn\_obc\_imaginary\_gauge\_similarity}, \code{gauge\_exponential\_step}).
+  \item \textbf{Exact Zero-Energy Chebyshev Parity:} Defining the monic OBC characteristic recurrence $P_0(\lambda)=1$, $P_1(\lambda)=\lambda$, $P_{n+2}(\lambda)=\lambda P_{n+1}(\lambda) - r^2 l^2 P_n(\lambda)$, every even chain satisfies $P_{2m}(0) = (-1)^m (rl)^{2m}$ and every odd chain satisfies $P_{2m+1}(0) = 0$ (\code{hn\_obc\_zero\_even}, \code{hn\_obc\_zero\_odd}).
+  \item \textbf{Literal Determinant Bridge:} For $N \in \{3,4\}$, the literal $3\times 3$ and $4\times 4$ matrix determinants $\det(\lambda I_N - H_N)$ equal the closed-form dual-corner polynomial
+  \begin{equation}
+    P^{\mathrm{dual}}_N(\lambda) = P_N(\lambda) - \varepsilon_R r^{2(N-1)} - \varepsilon_L l^{2(N-1)} - \varepsilon_R\varepsilon_L P_{N-2}(\lambda),
+    \label{eq:hn-dual}
+  \end{equation}
+  and reduce identically to the PBC determinant when $(\varepsilon_R,\varepsilon_L)=(r^2,l^2)$ (\code{hn\_dual\_corner\_det3}, \code{hn\_dual\_corner\_det4}, \code{hn\_pbc\_reduction}).
+  \item \textbf{Exact Exponential Corner Catastrophe:} For any $m \ge 1$ and $0 < l < r$, setting $\varepsilon_L = 0$ and the exponentially tiny corner coupling $\varepsilon_R = (-1)^m (l/r)^{2m} r^2$ annihilates $P^{\mathrm{dual}}_{2m}(0)$ identically in cleared-denominator form:
+  \begin{equation}
+    r^{2m-2} P_{2m}(0) - \bigl((-1)^m l^{2m}\bigr) r^{2(2m-1)} = 0, \qquad l^{2m} < r^{2m},
+    \label{eq:hn-catastrophe}
+  \end{equation}
+  establishing strict exponential decay of the critical destabilization threshold (\code{hn\_exponential\_corner\_catastrophe}, \code{hn\_threshold\_strict\_exponential\_decay}).
+\end{enumerate}
+\end{theorem}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{figures/fig3_gbz_corner_catastrophe.pdf}
+\caption{Pillar~I: Hatano--Nelson spectral collapse and exponential corner-perturbation catastrophe. Panel~(a): Periodic ellipse ($t_R = r^2 = 4$, $t_L = l^2 = 1$) collapsing onto the purely real OBC interval $[-4, +4]$ ($\ImPart E = 0$). Panel~(b): Exact exponential decay of the critical destabilization threshold $\varepsilon_{\mathrm{crit}}(N)$ across $N = 2m \in [2,24]$ for hopping ratios $r/l \in \{1.5, 2.0, 3.0\}$.}
+\label{fig:gbz}
+\end{figure}
+
+As shown in \cref{fig:gbz}, when $t_R/t_L = 2$, the critical boundary coupling $\varepsilon_c(N)$ crosses machine epsilon $2^{-53} \approx 1.11\times 10^{-16}$ around $N \approx 53$, explaining rigorously why standard floating-point eigensolvers fail to preserve real OBC spectra on long non-reciprocal chains even without physical boundary defects.
+
+% =====================================================================
+\section{Pillar II: Arbitrary-Order EP Monodromy and Petermann Cancellation}
+\label{sec:ep}
+% =====================================================================
+
+Near an $n$-th-order exceptional point ($\mathrm{EP}_n$), a perturbed Jordan block $J_n(\lambda_0) + \varepsilon e_{n-1} e_0^\top$ splits its degenerate eigenvalue $\lambda_0$ into $n$ Puiseux branches $\lambda_k(\varepsilon) = \lambda_0 + w e^{2\pi i k / n}$ where $w^n = \varepsilon$~\cite{heiss2012,hodaei2017}. While the eigenvalue response $|\partial\lambda/\partial\varepsilon| = \frac{1}{n}|\varepsilon|^{(1-n)/n}$ diverges as $\varepsilon \to 0$, eigenvector non-orthogonality simultaneously amplifies quantum and classical noise through the Petermann excess-noise factor $K_n = \|L\|_2^2 \|R\|_2^2 / |\langle L, R\rangle|^2$~\cite{petermann1979,langbein2018,lau2018}. We establish an exact arbitrary-order algebraic identity showing that the two divergences cancel \emph{completely}, leaving a strict degradation in order $n$.
+
+\begin{theorem}[$\mathrm{EP}_n$ Structure and Universal Petermann Cancellation; Pillar~II]
+\label{thm:ep-petermann}
+Formalized in \code{T2\_Exceptional\allowbreak Point\allowbreak Petermann}: let $N_n$ denote the $n\times n$ nilpotent shift matrix $(N_n)_{ij} = \delta_{j,i+1}$ and $J_n(\lambda_0) = \lambda_0 I_n + N_n$. For every order $n \ge 1$ and arbitrary $\lambda_0, w \in \Z$:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Sharp Nilpotency and Strict 1D Coalescence:} $(N_n)^n = 0$ identically, $(N_n)^{n-1}_{0,n-1} = 1$, and every eigenvector $v$ of $J_n(\lambda_0)$ satisfies $v_j = 0$ for all $1 \le j < n$ (\code{ep\_nilpotent\_order\_n}, \code{ep\_nilpotent\_sharp\_corner}, \code{ep\_eigenspace\_strictly\_1d}).
+  \item \textbf{Exact Cyclic Puiseux Eigenvectors:} For $H_n(\lambda_0, w^n) = J_n(\lambda_0) + w^n e_{n-1} e_0^\top$, the vectors $R_j = w^j$ and $L_j = w^{n-1-j}$ satisfy $H_n R = (\lambda_0 + w) R$ and $L^\top H_n = (\lambda_0 + w) L^\top$ identically (\code{ep\_puiseux\_right\_eigenvector}, \code{ep\_puiseux\_left\_eigenvector}).
+  \item \textbf{Universal Petermann--Sensitivity Exact Cancellation:} Let $q = |w|^2 > 0$ and $S_n(q) = \sum_{j=0}^{n-1} q^j$. Then the biorthogonal inner product and squared Euclidean norms obey
+  \begin{equation}
+    \langle L, R\rangle^2 = n^2 q^{n-1}, \qquad \|L\|_2^2 \|R\|_2^2 = S_n(q)^2, \qquad K_n(q) = \frac{S_n(q)^2}{n^2 q^{n-1}}.
+    \label{eq:petermann-exact}
+  \end{equation}
+  Multiplying the squared Puiseux sensitivity $|\partial\lambda/\partial\varepsilon|^2 = \frac{1}{n^2 q^{n-1}}$ by $K_n(q)^{-1}$ cancels $n^2 q^{n-1}$ identically for every order $n \ge 2$ and every scale $q > 0$:
+  \begin{equation}
+    \SNR_{\mathrm{Pet}}^2(n,q) \coloneqq \frac{|\partial\lambda/\partial\varepsilon|^2}{K_n(q)} = \frac{1}{S_n(q)^2} < 1,
+    \qquad
+    \SNR_{\mathrm{Pet}}^2(n+1,q) < \SNR_{\mathrm{Pet}}^2(n,q).
+    \label{eq:petermann-snr}
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_ep_petermann_cancellation.pdf}
+\caption{Pillar~II: Arbitrary-order $\mathrm{EP}_n$ Petermann--sensitivity exact cancellation. Panel~(a): For $\mathrm{EP}_3$, squared Puiseux sensitivity $|\partial\lambda/\partial\varepsilon|^2$ and Petermann factor $K_3(\varepsilon)$ diverge with identical slope $\varepsilon^{-4/3}$, cancelling to $\SNR_{\mathrm{Pet}}^2 = 1/S_3^2 < 1$. Panel~(b): Monotone drop of $\SNR_{\mathrm{Pet}}^2$ across EP order $n = 2,\dots,8$ at $\varepsilon \in \{10^{-4}, 10^{-2}, 10^{-1}\}$, strictly below unity.}
+\label{fig:ep}
+\end{figure}
+
+Equation~\eqref{eq:petermann-snr} (illustrated in \cref{fig:ep} and proved in \code{ep\_petermann\_exact\_cancellation\_bridge}) turns the physical sensing critique of~\cite{langbein2018,lau2018} into a universal closed-form algebraic inequality over arbitrary order $n$: increasing the exceptional-point order strictly \emph{lowers} the Petermann-normalized sensitivity for every $q > 0$, because $S_{n+1}(q) = S_n(q) + q^n > S_n(q) > 1$.
+
+% =====================================================================
+\section{Pillar III: Spectral Knots, Gerono Family, and Knot Obstructions}
+\label{sec:knots}
+% =====================================================================
+
+A separable $m$-band non-Hermitian 1D Bloch Hamiltonian $H(k)$ ($k \in S^1$) defines a closed $m$-strand braid $\beta \in B_m$ in $\C \times S^1$, whose closure $\widehat{\beta}$ is a knot or link~\cite{wojcik2020,hu2021knots,wang2021braiding,patil2022}. We first prove a sharp hopping-range obstruction for $2$-band knots, and then construct an explicit infinite $3$-band family exhibiting a topological paradox: \emph{every member has identically zero discriminant winding $\nu(\Delta) = 0$ yet realizes a pairwise-distinct sequence of prime amphichiral Turk's-head knots and links.}
+
+\begin{theorem}[2-Band Hopping-Range Zero-Knot Obstruction; Pillar~III-A]
+\label{thm:zero-knot}
+Formalized in \code{T3a\_Spectral\allowbreak Knot\allowbreak Obstruction\allowbreak And\allowbreak Gerono\allowbreak Barrier}: for a $2$-band non-Hermitian Bloch Hamiltonian with maximum hopping range $R$, the discriminant $D(z) = \mathrm{disc}(H(z))$ is a Laurent polynomial of degree at most $2R$. Consequently, realizing the $(2, 2m+1)$ torus knot $T(2, 2m+1)$ ($m \ge 1$) requires $2m+1 \le 2R \iff R \ge m+1$. In particular, no nearest-neighbor ($R = 1$) $2$-band Bloch Hamiltonian can realize any $(2, 2m+1)$ torus knot ($R_{\min}(3_1) = 2$, $R_{\min}(5_1) = 3$).
+\end{theorem}
+
+To realize non-abelian $3$-strand braiding with strictly minimal harmonic content, we introduce the \textbf{Gerono--Turk's-Head $3$-Band Family} $\{H_{\mathrm{Ger}}^{(p)}(k)\}_{p \ge 1}$ parameterized by crystal momentum $k \in [0, 2\pi)$ with $z = e^{ipk}$ and phase angles $\phi_j(k) = (pk + 2\pi j)/3$ ($j \in \{0,1,2\}$). Its three eigenvalues trace a $3$-strand covering of the lemniscate of Gerono:
+\begin{equation}
+  E_j(k) = 2\cos\phi_j(k) + i\sin\bigl(2\phi_j(k)\bigr), \qquad j \in \{0,1,2\},
+  \label{eq:gerono-eigs}
+\end{equation}
+realized by the traceless $3\times 3$ companion Bloch Hamiltonian
+\begin{equation}
+  H_{\mathrm{Ger}}^{(p)}(k) = \begin{pmatrix}
+    0 & 1 & 0 \\
+    0 & 0 & 1 \\
+    e_3(z) & -e_2(z) & 0
+  \end{pmatrix},
+  \label{eq:gerono-ham}
+\end{equation}
+whose characteristic polynomial is $\lambda^3 + e_2(z)\lambda - e_3(z) = 0$ with exact Laurent invariants
+\begin{align}
+  4 e_2(z) &= 6 z^{-1} - 9 - 6 z = -9 - 12i\sin(pk), \nonumber \\
+  8 e_3(z) &= -z^{-2} + 14 z^{-1} + 14 z + z^2 = 28\cos(pk) + 2i\sin(2pk).
+  \label{eq:gerono-invariants}
+\end{align}
+
+\begin{theorem}[Universal Gap and Zero-Winding Discriminant Barrier; Pillar~III-A]
+\label{thm:gerono-barrier}
+For every integer $p \ge 1$ and every momentum $k \in \R$:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Universal Band Gap:} For any pair of distinct bands $a \neq b \in \{0,1,2\}$, writing $\theta = (\phi_a + \phi_b)/2$ and $s = \sin^2\theta \in [0,1]$, the squared spectral gap satisfies
+  \begin{equation}
+    |E_a(k) - E_b(k)|^2 = 3\bigl(4s + (1 - 2s)^2\bigr) = 3(1 + 4s^2) \ge 3,
+    \label{eq:gerono-gap}
+  \end{equation}
+  proved in cleared-denominator form $3(4sD + (D - 2s)^2) = 3(D^2 + 4s^2) \ge 3D^2$ (\code{gerono\_universal\_gap\_identity}, \code{gerono\_universal\_gap\_lower\_bound}).
+  \item \textbf{Exact Discriminant Polynomial and Half-Plane Barrier:} The cleared-denominator cubic discriminant $64\Delta(z) = -4(4e_2)^3 - 27(8e_3)^2$ equals the exact Laurent polynomial
+  \begin{equation}
+    64\Delta(z) = -27 z^{-4} - 108 z^{-3} - 1404 z^{-2} - 2484 z^{-1} - 15390 + 2484 z - 1404 z^2 + 108 z^3 - 27 z^4.
+    \label{eq:gerono-delta}
+  \end{equation}
+  Because the odd-degree terms are purely imaginary on $S^1$ ($216i\sin 3pk + 4968i\sin pk$), the real part is strictly confined to the open left half-plane for all $k \in \R$ and all $p \ge 1$:
+  \begin{align}
+    64\RePart\bigl(\Delta(e^{ipk})\bigr) &= -15390 - 2808\cos(2pk) - 54\cos(4pk) \le -12528, \nonumber \\
+    \RePart\bigl(\Delta(e^{ipk})\bigr) &\le -\frac{783}{4} = -195.75 < 0.
+    \label{eq:gerono-barrier}
+  \end{align}
+  Hence $\Delta(e^{ipk})$ never crosses the positive real axis, forcing the discriminant winding number $\nu(\Delta) = \frac{1}{2\pi i}\oint d\log\Delta = 0$ identically for all $p \ge 1$ (\code{gerono\_exact\_discriminant\_poly}, \code{gerono\_half\_plane\_discriminant\_barrier}).
+\end{enumerate}
+\end{theorem}
+
+Despite $\nu(\Delta) = 0$ identically, each fundamental period of~\eqref{eq:gerono-eigs} generates the alternating non-abelian $3$-braid word $\sigma_1 \sigma_2^{-1} \in B_3$, so $H_{\mathrm{Ger}}^{(p)}$ realizes the closed Turk's-head braid $\widehat{(\sigma_1 \sigma_2^{-1})^p}$: the Unknot ($p=1$), Figure-Eight knot $4_1$ ($p=2$), Borromean rings $6_2^3$ ($p=3$), knot $8_{18}$ ($p=4$), and an infinite hierarchy for all $p \ge 1$.
+
+\begin{theorem}[Reduced Burau Lucas Tower and $5$-Adic Non-Sliceness; Pillar~III-B]
+\label{thm:lucas-fox-milnor}
+Let $\psi_{-1} : B_3 \to \mathrm{GL}_2(\Z)$ be the reduced Burau representation evaluated at $t = -1$, where $M \coloneqq \psi_{-1}(\sigma_1 \sigma_2^{-1}) = \begin{psmallmatrix} 2 & 1 \\ 1 & 1 \end{psmallmatrix}$.
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Yang--Baxter and Fibonacci Powers:} The full Laurent-polynomial reduced Burau generators satisfy $\psi(\sigma_1)\psi(\sigma_2)\psi(\sigma_1) = \psi(\sigma_2)\psi(\sigma_1)\psi(\sigma_2)$ over $\Z[t,t^{-1}]$ (\code{burau\_yang\_baxter}), and for all $p \ge 1$,
+  \begin{equation}
+    M^p = \begin{pmatrix} F_{2p+1} & F_{2p} \\ F_{2p} & F_{2p-1} \end{pmatrix}, \qquad \Tr(M^p) = L_{2p}, \qquad \det(M^p) = 1.
+    \label{eq:burau-fib}
+  \end{equation}
+  \item \textbf{Strictly Increasing Lucas Knot Determinant Tower:} The knot/link determinant $|\det(I - M^p)|$ equals $L_{2p} - 2$ for every $p \ge 1$ ($1, 5, 16, 45, 121, 320, 841, 2205, \dots$), which is strictly increasing in $p$ (\code{gerono\_knot\_determinant\_lucas}, \code{gerono\_infinite\_family\_pairwise\_distinct}). Thus $\{H_{\mathrm{Ger}}^{(p)}\}_{p \ge 1}$ forms an infinite pairwise-distinct family of topological spectral phases all sharing $\nu(\Delta) = 0$.
+  \item \textbf{Parity Factorization and $5$-Adic Fox--Milnor Obstruction (\code{GEOM-038}):} For every $p \ge 1$,
+  \begin{equation}
+    L_{2p} - 2 = \begin{cases} L_p^2, & p \text{ odd}, \\ 5 F_p^2, & p \text{ even}. \end{cases}
+    \label{eq:lucas-parity}
+  \end{equation}
+  Since $5$ is prime and $F_{2m} > 0$, the $5$-adic valuation $v_5(5 F_{2m}^2) = 1 + 2 v_5(F_{2m})$ is strictly odd for every even $p = 2m \ge 2$, proving $L_{4m} - 2 \neq k^2$ for every $k \in \Z$ (\code{gerono\_even\_not\_fox\_milnor\_square}). By the Fox--Milnor condition~\cite{vuong2025} (requiring $\det(K)$ of any smoothly or topologically slice knot to be a perfect integer square), no even-winding Turk's-head spectral knot in $\{H_{\mathrm{Ger}}^{(2m)}\}_{m \ge 1}$ is concordant to the unknot.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Exact $\TL_3$ Kauffman--Jones Separation and Fox Trapezoidal Law; Pillar~III-B]
+\label{thm:tl3-jones}
+In the $5$-dimensional Temperley--Lieb algebra $\TL_3(\Z[A,A^{-1}])$~\cite{jones1985,kauffman1987}:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item The Kauffman generators $s_1, s_2$ satisfy exact Yang--Baxter braiding $s_1 s_2 s_1 = s_2 s_1 s_2$ and $s_i s_i^{-1} = 1$ (\code{tl3\_yang\_baxter\_and\_inverses}).
+  \item Evaluating the Markov closure bracket on $g^p = (s_1 s_2^{-1})^p$ yields exact sparse Laurent polynomials certifying that $V(4_1), V(6_2^3), V(8_{18})$ are all strictly distinct from the unknot $V(g^1) = 1$ and each is strictly palindromic ($V(A^{-1}) = V(A)$, certifying amphichirality), whereas the $3$-braid trefoil closure $\widehat{\sigma_1^2 \sigma_2}$ breaks mirror symmetry ($V(3_1)(A^{-1}) \neq V(3_1)(A)$, \code{tl3\_gerono\_jones\_polynomials}, \code{tl3\_trefoil\_chiral\_separation}).
+  \item \label{thm:fox-trap} \textbf{Fox Trapezoidal Law (\code{GEOM-046}):} Related to Fox's 1962 trapezoidal conjecture for alternating knots~\cite{stoimenow2018,chbili2024}, we prove in Lean~4 that the unsigned Alexander coefficient vector of every $(2, 2m+1)$ torus knot ($[1, 1, \dots, 1]$ of length $2m+1$) is trapezoidal with zero strict ascent, and every alternating twist knot $K_p$ ($[p, 2p+1, p]$, $p \ge 1$) is strictly unimodal, trapezoidal, and log-concave ($p^2 < (2p+1)^2$, \code{fox\_trapezoidal\_torus\_2\_odd}, \code{fox\_trapezoidal\_all\_twist\_knots}).
+\end{enumerate}
+\end{theorem}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_gerono_knots_discriminant.pdf}
+\caption{Pillar~III: The Gerono--Turk's-Head spectral knot family. Panel~(a): Three-strand spectral lemniscate in $\C$ exhibiting opposite-chirality winding lobes $W(-1) = -p$ and $W(+1) = +p$ with universal band gap $|\Delta E| \ge \sqrt{3}$. Panel~(b): Cubic discriminant trajectory $\Delta(e^{ipk})$ strictly confined behind the uniform barrier $\RePart(\Delta) \le -783/4 < 0$, forcing $\nu(\Delta) = 0$ identically for all $p \ge 1$.}
+\label{fig:knots}
+\end{figure}
+
+As visualized in \cref{fig:knots}, Pillar~III resolves a subtle misconception in non-Hermitian band topology: while a single scalar winding number $\nu(\Delta)$ classifies $2$-band spectral loops~\cite{okuma2020,zhang2020}, for $m \ge 3$ bands the full braid conjugacy class in $B_m$ carries an infinite tower of invariants completely invisible to $\nu(\Delta)$, accompanied in finite OBC chains by bipolar skin localization verified statistically in \cref{sec:stats}.
+
+% =====================================================================
+\section{Pillars IV \& V: Non-Reciprocal CEPs and \texorpdfstring{$\PT$}{PT} Metric Collapse}
+\label{sec:cep-pt}
+% =====================================================================
+
+In two-species active or open matter with complex order parameters $\psi_A, \psi_B \in \C$, non-reciprocal couplings $(J_{AB}, J_{BA})$ violate Newton's third law ($J_{AB} \neq J_{BA}$) and induce critical exceptional points (CEPs) where static phases coalesce into time-dependent chiral chase-and-run states~\cite{fruchart2021}. Meanwhile, the minimal $\PT$-symmetric dimer $H_{\PT}(\gamma,\kappa) = \begin{psmallmatrix} i\gamma & \kappa \\ \kappa & -i\gamma \end{psmallmatrix}$ provides the canonical $2$-level laboratory for pseudo-Hermitian intertwining metrics $\eta H_{\PT} = H_{\PT}^\dagger \eta$~\cite{bender1998,mostafazadeh2002}.
+
+\begin{theorem}[Anti-Newtonian CEP Necessity and Chiral Time Crystals; Pillar~IV]
+\label{thm:nr-cep}
+Consider the linearized non-reciprocal Jacobian $L = \begin{psmallmatrix} r_A & J_{AB} \\ J_{BA} & r_B \end{psmallmatrix}$ with discriminant $\Delta_{\mathrm{NR}} = (r_A - r_B)^2 + 4 J_{AB} J_{BA}$, and the nonlinear cubic chase system $\dot{\psi}_A = (r - |\psi_A|^2)\psi_A + J \psi_B$, $\dot{\psi}_B = (r - |\psi_B|^2)\psi_B - J \psi_A$.
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Anti-Newtonian Necessity:} Reciprocal or same-sign couplings ($J_{AB} J_{BA} \ge 0$) enforce $\Delta_{\mathrm{NR}} \ge 0$ (no CEP oscillation); strictly oscillatory onset ($\Delta_{\mathrm{NR}} < 0$) necessitates anti-Newtonian predator--prey coupling $J_{AB} J_{BA} < 0$ (\code{nr\_reciprocal\_no\_cep\_oscillation}, \code{nr\_chiral\_requires\_anti\_newtonian}).
+  \item \textbf{CEP Jordan Defectiveness:} Whenever $\Delta_{\mathrm{NR}} = 0$ and $(J_{AB}, J_{BA}) \neq (0,0)$, the shifted matrix $S = 2L - (r_A+r_B)I$ satisfies $S^2 = 0$ and $S \neq 0$ (\code{nr\_cep\_jordan\_defective}).
+  \item \textbf{Exact Quadrature Chiral Rotation and Static Impossibility:} On the equal-amplitude quadrature orbit $(\psi_A, \psi_B) = (isR, R)$ with $s \in \{-1,+1\}$ and $r = R^2$, radial velocities vanish identically while azimuthal angular momenta lock to $\Omega = -sJ$ (\code{nr\_chiral\_quadrature\_time\_crystal}). No nonzero static equal-amplitude equilibrium exists for $J \neq 0$ (\code{nr\_equal\_amp\_static\_impossible}), and any non-reciprocal coupling carries non-vanishing field curl $J_{AB} - J_{BA} \neq 0$, obstructing any global Lyapunov gradient potential (\code{nr\_no\_lyapunov\_gradient\_potential}).
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[$\PT$-Symmetric Metric and $\mathrm{EP}_2$ Collapse; Pillar~V]
+\label{thm:pt-metric}
+Let $H_{\PT}(\gamma,\kappa) = \begin{psmallmatrix} i\gamma & \kappa \\ \kappa & -i\gamma \end{psmallmatrix}$ over $\Z[i]$, and define the Hermitian candidate metric
+\begin{equation}
+  \eta(\gamma,\kappa) = \begin{pmatrix} \kappa & -i\gamma \\ i\gamma & \kappa \end{pmatrix}.
+  \label{eq:pt-metric}
+\end{equation}
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Exact Intertwining and Positivity:} $\eta(\gamma,\kappa) H_{\PT}(\gamma,\kappa) = H_{\PT}(\gamma,\kappa)^\dagger \eta(\gamma,\kappa)$ identically for all $\gamma,\kappa \in \Z$ (\code{pt\_metric\_intertwining}), with exact quadratic form
+  \begin{equation}
+    \kappa\,(v^\dagger \eta v) = |\kappa u - i\gamma v_2|^2 + (\kappa^2 - \gamma^2)|v_2|^2,
+    \label{eq:pt-quadform}
+  \end{equation}
+  which is strictly positive for every nonzero $(u, v_2) \in \Z[i]^2$ whenever $\kappa > 0$ and $\gamma^2 < \kappa^2$ (\code{pt\_unbroken\_metric\_pos\_def}).
+  \item \textbf{Metric Degeneration at $\mathrm{EP}_2$:} At the exceptional threshold $\gamma = \kappa \neq 0$, the coalesced eigenvector $v_{\mathrm{EP}} = (1, -i)^\top$ becomes a strict $\eta$-null vector: $v_{\mathrm{EP}}^\dagger \eta(\kappa,\kappa) v_{\mathrm{EP}} = 0$ (\code{pt\_ep2\_metric\_singular}).
+  \item \textbf{Universal Reality, Orthogonality, and Broken-$\PT$ Impossibility:} Any eigenvalue carrying a strictly positive $\eta$-norm satisfies $\ImPart(\lambda) = 0$, eigenvectors with distinct eigenvalues are strictly $\eta$-orthogonal, and in the broken phase ($\gamma^2 - \kappa^2 = w^2 > 0$) no positive-definite intertwining metric can exist (theorems \code{pseudo\_hermitian\_eigenvalue\_real} and \code{pt\_broken\_imaginary\_eigenvector\_and\_no\_pos\_metric}).
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Formal Verification Catch]
+During initial formalization, an off-diagonal sign slip wrote $\eta = \begin{psmallmatrix}\kappa & +i\gamma \\ -i\gamma & \kappa\end{psmallmatrix}$ in place of~\eqref{eq:pt-metric}. The Lean~4 kernel immediately rejected \code{pt\_metric\_intertwining}. Correcting this sign across Lean, Rust, and Node.js and adding permanent regression test \code{B07} together with planted mutant \code{M7} demonstrates the concrete defect-catching value of formalization.
+\end{remark}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{figures/fig4_cep_chiral_and_pt.pdf}
+\caption{Pillars~IV \& V: Non-reciprocal CEP phase boundary and $\PT$-symmetric metric collapse. Panel~(a): Phase diagram in gain asymmetry $|r_A - r_B|$ vs.\ anti-Newtonian coupling $J = \sqrt{-J_{AB}J_{BA}}$, separated by the CEP line $J = |r_A - r_B|/2$ into static ($\Delta_{\mathrm{NR}} > 0$) and chiral time-crystal ($\Delta_{\mathrm{NR}} < 0, \Omega > 0$) regimes. Panel~(b): $\PT$-dimer unbroken real spectrum, broken imaginary splitting, and metric determinant $\det\eta = \kappa^2 - \gamma^2$ collapsing to zero precisely at $\mathrm{EP}_2$ ($\gamma/\kappa = 1$).}
+\label{fig:cep-pt}
+\end{figure}
+
+% =====================================================================
+\section{Pillar VI: Dipole-Conserving Scars and Plastic-Squared Shattering}
+\label{sec:dipole}
+% =====================================================================
+
+In 1D spin-$1/2$ chains with strict conservation of both total charge $Q = \sum_j n_j$ and dipole moment $P = \sum_j j n_j$, the minimal $4$-site local kinetic gate flips $0110 \leftrightarrow 1001$ (potentially with asymmetric non-Hermitian right/left hopping rates $t_R, t_L$)~\cite{khemani2020,sala2020}. Configurations containing neither $0110$ nor $1001$ as a contiguous substring form dynamically \emph{frozen} $1$-dimensional Krylov scars.
+
+\begin{theorem}[Plastic-Constant-Squared Shattering and NHSE Immunity; Pillar~VI]
+\label{thm:dipole-scars}
+Let $Z(L)$ denote the exact count of length-$L$ binary strings avoiding both $0110$ and $1001$.
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Exact Charge and Dipole Conservation:} Replacing $0110 \leftrightarrow 1001$ at any site offset $j \in \N$ preserves both $Q$ and $P$ identically (\code{dipole\_gate\_conserves\_charge\_and\_dipole}).
+  \item \textbf{Exact $4$-State DFA and Delayed-Tribonacci Recurrence:} Quotienting suffix histories by spin-flip symmetry into four states yields an exact automaton whose total count satisfies $Z(1)=2, Z(2)=4, Z(3)=8, Z(4)=14$, and
+  \begin{equation}
+    Z(L) = Z(L-1) + Z(L-2) + Z(L-4) \qquad (\forall L \ge 5),
+    \label{eq:z-recurrence}
+  \end{equation}
+  matching exhaustive enumeration across $L = 1, \dots, 6$ in Lean~4 (\code{dfa\_total\_eq\_zFrozen}, \code{exact\_frozen\_matches\_zFrozen\_small}) and across $L = 1, \dots, 14$ ($Z(10)=400$, $Z(14)=3{,}794$) in Python and Rust.
+  \item \textbf{Plastic-Constant-Squared Factorization and Exponential Shattering:} The characteristic polynomial of~\eqref{eq:z-recurrence} factors algebraically as
+  \begin{equation}
+    \lambda^4 - \lambda^3 - \lambda^2 - 1 = (\lambda + 1)(\lambda^3 - 2\lambda^2 + \lambda - 1),
+    \label{eq:plastic-sq}
+  \end{equation}
+  and whenever $\rho^3 = \rho + 1$ (Padovan's Plastic constant $\rho \approx 1.324718$), its square $\alpha = \rho^2 \approx 1.754878$ is an exact root of $\alpha^3 - 2\alpha^2 + \alpha - 1 = 0$ (\code{plastic\_constant\_squared\_factorization}). Moreover, $2 Z(L) < Z(L+4)$ holds for all $L \ge 1$, giving an elementary formal proof of exponential Hilbert-space shattering (\code{zFrozen\_strict\_exponential\_shattering}).
+  \item \textbf{Unconditional Non-Hermitian Skin-Effect Immunity:} For every frozen scar $s$ and \emph{arbitrary} asymmetric hopping amplitudes $t_R, t_L \in \Z$ (including maximally unidirectional $t_L = 0, t_R \neq 0$), all outgoing matrix elements vanish identically (\code{dipole\_frozen\_skin\_effect\_immune}). Hence exponentially many $\Theta(\rho^{2L})$ exact zero-energy scars are completely immune to the non-Hermitian skin effect.
+\end{enumerate}
+\end{theorem}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{figures/fig5_dipole_scars_plastic_sq.pdf}
+\caption{Pillar~VI: Dipole-conserving Hilbert-space shattering and NHSE immunity across chain lengths $L = 1, \dots, 16$ ($\log_2$ scale). Exact frozen scar counts $Z(L) = Z(L-1) + Z(L-2) + Z(L-4)$ (zero skin drift for arbitrary $t_R, t_L$) track the squared Plastic-constant asymptote $\rho^{2L} \approx 1.754878^L$ strictly inside the $2^L$ full Hilbert space.}
+\label{fig:dipole}
+\end{figure}
+
+% =====================================================================
+\section{Multi-Kernel Lean 4.35.0 Architecture and Fidelity Audit}
+\label{sec:formal}
+% =====================================================================
+
+To minimize the trusted computing base (TCB), the formal suite under \code{lean/} uses pure Lean~4.35.0~\cite{demoura2021} with \emph{zero Mathlib dependency}, strict compiler flags (\code{autoImplicit = false}, \code{relaxedAutoImplicit = false}, \code{linter.unusedVariables = true}, \code{linter.deprecated = true}), and zero \code{sorry}, \code{admit}, \code{native\_decide}, \code{unsafe}, or custom \code{axiom} declarations across all $14$ sorry-free source files. Every theorem uses structural recursion and algebraic proofs over $\Z$, $\Z[i]$, and sparse ascending Laurent polynomials $\Z[t,t^{-1}]$ (\code{LPoly}).
+
+Following the Palomar adversarial isolation architecture, \code{Challenge.lean} imports \emph{only} pure definitions (\code{MonodromiaProofs.Spec}), \code{PalomarChallenge.lean} declares the isolated target signatures, and \code{PalomarSolution.lean} discharges every target strictly from verified modules. Running \code{lake env lean VerifyAxioms.lean} audits $98$ exported declarations (including all $6$ pillars, $7$ concrete non-vacuity witnesses in \code{NonVacuity.lean}, $7$ false-variant refutations in \code{AdversarialTests.lean}, and the master conjunction \code{prove\_all\_monodromia\_theorems}), confirming every declaration uses strictly a subset of \code{[propext, Classical.choice, Quot.sound]}.
+
+Locally, five independent checkers accept the compiled proof environment: \code{lean} 4.35.0, \code{leanchecker} (\code{{-}{-}fresh}), \code{leanchecker-\allowbreak paranoid}, \code{con-leche} and \code{con-ron} (each accepting $3{,}752$ declarations under \code{{-}{-}verified}), and \code{nanoda\_bin} (with hard-error axiom enforcement). Ubuntu Linux CI additionally runs the full $6$-kernel sandboxed \code{lake comparator} (\code{{-}{-}paranoid}, adding \code{lean4lean} inside \code{bubblewrap}). \Cref{tab:fidelity} maps each headline theorem to its Lean contract declaration and independent oracle checks.
+
+\begin{table}[ht]
+\centering
+\caption{Statement-Fidelity Mapping between manuscript theorems, isolated Lean~4.35.0 challenge contracts, and cross-language oracles (full ledger in \code{docs/statement-\allowbreak fidelity.md}).}
+\label{tab:fidelity}
+\footnotesize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash\hspace{0pt}}p{3.9cm}>{\raggedright\arraybackslash\hspace{0pt}}p{4.6cm}>{\raggedright\arraybackslash\hspace{0pt}}p{4.1cm}@{}}
+\toprule
+Pillar & Manuscript Theorem & Lean~4 Contract Declaration & Independent Cross-Check \\
+\midrule
+I & \Cref{thm:hn-gbz} (GBZ + corner) & \code{T1\_Hatano\allowbreak Nelson\allowbreak GBZ} (10 thms) & 33 exact \code{Fraction} dets; Rust + Node QR; H3 \\
+II & \Cref{thm:ep-petermann} (EP Petermann) & \code{T2\_Exceptional\allowbreak Point\allowbreak Petermann} (15 thms) & 44 exact \code{Fraction} identities; Mutant M2; H1 \\
+III-A & \Cref{thm:zero-knot,thm:gerono-barrier} & \code{T3a\_Spectral\allowbreak Knot\allowbreak Obstruction\allowbreak And\allowbreak Gerono\allowbreak Barrier} (7 thms) & Exact poly check; $\sup\RePart(\Delta) = -783/4$; H2 \\
+III-B & \Cref{thm:lucas-fox-milnor,thm:tl3-jones} & \code{T3b\_Burau\allowbreak Lucas\allowbreak Jones\allowbreak And\allowbreak Fox\allowbreak Trapezoidal} (19 thms) & Rust exact Burau/\code{TL3} ($p=1..20$); 5-adic check \\
+IV & \Cref{thm:nr-cep} (CEP + chiral) & \code{T4\_Non\allowbreak Reciprocal\allowbreak CEP\allowbreak And\allowbreak Chiral\allowbreak Matter} (8 thms) & 2D Chase PDE; Rust/Python exact checks \\
+V & \Cref{thm:pt-metric} ($\PT$ metric) & \code{T5\_PT\allowbreak Symmetry\allowbreak And\allowbreak Pseudo\allowbreak Hermitian\allowbreak Metric} (7 thms) & B07 sign regression; Mutant M7; Rust check \\
+VI & \Cref{thm:dipole-scars} (Dipole scars) & \code{T6\_Dipole\allowbreak Scars\allowbreak And\allowbreak Plastic\allowbreak Squared\allowbreak Shattering} (8 thms) & Exhaustive BFS $L=1..14$; Rust/Node; H4 \\
+--- & Non-vacuity + adversarial & \code{Non\allowbreak Vacuity} (7), \code{Adversarial\allowbreak Tests} (7) & 8/8 planted mutants killed; 2,400 props; 512 fuzz \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% =====================================================================
+\section{Pre-Registered Confirmatory Statistics and Benchmarks}
+\label{sec:stats}
+% =====================================================================
+
+To test whether the algebraic structures of Pillars~I, II, III, and VI survive finite-size perturbations and stochastic disorder, we pre-registered four directional hypotheses (\code{H1}--\code{H4}) in \code{docs/preregistration.md} across $20$ deterministic paired seeds ($202601 + 97k$, $k=0,\dots,19$), evaluating significance via an \emph{exact} paired sign-flip permutation test over all $2^{20} = 1{,}048{,}576$ sign assignments with Holm--Bonferroni family-wise error control at $\alpha = 0.01$. \Cref{tab:stats} reports the exact outcomes from \code{results/stats-eval.json}.
+
+\begin{table}[ht]
+\centering
+\caption{Pre-registered $20$-seed confirmatory evaluation (\code{scripts/stats\_eval.mjs}, exact $2^{20}$ paired sign-flip permutation, Holm--Bonferroni $\alpha_{\mathrm{FWER}} = 0.01$). All $4/4$ hypotheses are confirmed.}
+\label{tab:stats}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash\hspace{0pt}}p{4.3cm}rrrrr@{}}
+\toprule
+ID & Directional Hypothesis & Wins & Mean $\Delta$ [95\% CI] & Cliff's $\delta$ & Hedges' $g$ & $p_{\mathrm{Holm}}$ \\
+\midrule
+H1 & $\mathrm{EP}_2$ $\SNR_{\mathrm{Pet}}^2 > \mathrm{EP}_4$ $\SNR_{\mathrm{Pet}}^2$ & 20/20 & $0.0754\;[0.0365,\,0.1143]$ & $0.725$ & $1.06$ & $7.63\times 10^{-6}$ \\
+H2 & Gerono $4_1$ OBC bipolar split $>$ Herm.\ ctrl & 20/20 & $0.6855\;[0.6829,\,0.6880]$ & $1.000$ & $184.76$ & $7.63\times 10^{-6}$ \\
+H3 & Hatano--Nelson corner $\max|\ImPart E| >$ recip. & 20/20 & $1.3798\;[1.3385,\,1.4211]$ & $1.000$ & $21.67$ & $7.63\times 10^{-6}$ \\
+H4 & Dipole active-sector skin $>$ frozen scar ($0$) & 20/20 & $0.7782\;[0.7366,\,0.8198]$ & $1.000$ & $12.14$ & $7.63\times 10^{-6}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Computational Performance and Hardware Tagging.} The core spectral engine (\code{src/engine/\allowbreak monodromia-\allowbreak core.js}, zero external dependencies) uses a flat \code{Float64Array} Householder--Hessenberg QR eigensolver with Wilkinson shifts, cross-validated against the exact Python \code{Fraction} oracle and compiled safe-Rust binary (\code{native/}). On an Intel Core Ultra 9 275HX (24 logical cores, Windows x64, Node.js \code{v25.8.2}), all five interactive kernels pass their hard latency budgets (\cref{tab:bench}); replacing per-entry object allocation in the QR inner loop with flat typed arrays reduced the $N=24$ Hatano--Nelson median solve time by $29\times$ (from $18.78\,\text{ms}$ to $0.641\,\text{ms}$).
+
+\begin{table}[ht]
+\centering
+\caption{Hardware-tagged performance benchmarks (\code{results/perf-\allowbreak benchmarks.json}, Intel Core Ultra 9 275HX, Node.js \code{v25.8.2}). All $5/5$ kernels pass budget.}
+\label{tab:bench}
+\footnotesize
+\setlength{\tabcolsep}{5.0pt}
+\begin{tabular}{@{}lrrrrl@{}}
+\toprule
+Kernel & Runs & Median (ms) & p95 (ms) & Budget (ms) & Status \\
+\midrule
+Hatano--Nelson $N=24$ QR spectrum & 20 & 0.641 & 24.599 & 15.0 & PASS \\
+Gerono $4_1$ braid word trace (360 steps) & 30 & 2.082 & 4.128 & 5.0 & PASS \\
+Gerono $4_1$ finite OBC bipolar chain ($24\times 24$) & 10 & 23.898 & 38.992 & 30.0 & PASS \\
+2D Anti-Newtonian Chase PDE step ($48\times 48$) & 60 & 0.083 & 0.218 & 5.0 & PASS \\
+Dipole chain exact Krylov BFS ($L=10$, $1{,}024$ states) & 30 & 0.055 & 0.459 & 10.0 & PASS \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% =====================================================================
+\section{Mega-Atlas Scope, Limitations, Reproducibility, and Governance}
+\label{sec:discussion}
+% =====================================================================
+
+\textbf{Honest Mega-Atlas Cross-Check.} Checking all $1{,}900$ entries of \code{0thernes/\allowbreak unsolved-\allowbreak problems-\allowbreak mega-\allowbreak atlas} (archived in \code{docs/\allowbreak MEGA\_ATLAS\_CROSSCHECK.md}) yields strictly \textbf{0/1,900 full solutions}:
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+  \item \emph{Non-Hermitian Topology \& Sensing (\code{CM-018}, \code{CM-043}, \code{FLD-060}):} We prove exact arbitrary-$N$ GBZ similarity, arbitrary-order Petermann cancellation, the zero-winding Gerono--Turk's-Head knot family, and anti-Newtonian CEP/$\PT$ theorems; we do \emph{not} solve general interacting $d>1$ non-Hermitian classification or Navier--Stokes turbulence.
+  \item \emph{Knot Theory (\code{GEOM-038}, \code{GEOM-039}, \code{GEOM-046}):} We prove $5$-adic Fox--Milnor non-sliceness for all even-winding Turk's-head knots, exact $\TL_3$ Jones separation for $p=1..4$ and $3_1$, and Fox trapezoidality for $(2,2m+1)$ torus knots and all twist knots $K_p$; we do \emph{not} prove the Slice--Ribbon Conjecture, the Jones Unknot Conjecture, or the full Fox Trapezoidal Conjecture for arbitrary alternating knots.
+  \item \emph{Quantum Scars \& Fragmentation (\code{CM-045}, \code{QM-017}):} We prove exact $\rho^2$-governed frozen-scar enumeration and unconditional NHSE immunity for the $4$-site dipole gate; we do \emph{not} prove general ETH or thermalization bounds for arbitrary non-integrable many-body Hamiltonians.
+\end{itemize}
+
+\textbf{Limitations and Threats to Validity.} (1)~The Lean~4 proofs operate over exact algebraic rings ($\Z$, $\Z[i]$, $\Z[t,t^{-1}]$) rather than analytic manifolds over $\C$; continuous-parameter spectral stability (such as the $N=24$ QR spectrum and $48\times 48$ PDE) is verified numerically and statistically rather than in real analysis. (2)~The $3\times 3$ and $4\times 4$ literal matrix determinants in \code{T1} verify the recurrence anchor explicitly while arbitrary-$N$ similarity is proved via \code{hn\_obc\_imaginary\_gauge\_similarity}; full arbitrary-$N$ Laplace expansion of the dual-corner matrix determinant remains an engineering extension. (3)~The $48\,\text{kHz}$ AudioWorklet sonification and 3D WebGL2 trajectories in the observatory are perceptual encodings of mathematically computed observables, not physical sound waves (documented in \code{LIMITATIONS.md}). (4)~On Windows, the standalone \code{lean4lean} binary reports an \code{.olean} header mismatch; full $6$-kernel \code{lake comparator {-}{-}paranoid} execution is therefore delegated to Ubuntu Linux CI.
+
+\textbf{Reproducibility and Availability.} Every theorem, benchmark, statistical test, figure, and frozen PDF is reproduced from a clean clone via \code{just reproduce}. That single pipeline executes the Node verification suite (\code{npm run verify:all}), runnable examples (\code{npm run examples}), safe-Rust tests (\code{cargo test {-}{-}release}), exact Python falsifier (\code{python scripts/verify\_exact.py {-}{-}check-\allowbreak checksums}), Lean~4 build and axiom audit (\code{lake build} and \code{lake env lean Verify\allowbreak Axioms.lean}), and manuscript packager (\code{python scripts/package\_dist.py}). Source code is licensed under Apache-2.0 and all manuscript and documentation artifacts under CC-BY-4.0, with cryptographic release manifests (\code{MANIFEST.sha256} and \code{data/MANIFEST.sha256}) and Software Heritage archival records committed directly in the repository.
+
+\textbf{Transparent AI-Assistance Disclosure and CRediT.} The author (Alexander Stephen Donahue) conceived the research program, selected the six coupled non-Hermitian and topological problems, audited theorem statements, reviewed proof fidelity, validated all cross-language outputs, and takes full responsibility for every mathematical claim and potential error. Large-language-model coding and formalization assistants (Google Antigravity / Gemini) were used to draft Lean~4 proof scripts, Rust/Node.js/Python verification code, LaTeX typesetting, and adversarial audit checklists; every mathematical claim rests solely on deterministic compiler/kernel verification (Lean~4.35.0, \code{leanchecker}, \code{con-leche}, \code{con-ron}, \code{nanoda\_bin}, \code{lake comparator}) and reproducible exact-arithmetic execution, never on unverified model assertions.
+
+\textbf{Conflict of Interest and Funding.} The author declares no competing financial interests, no institutional or corporate affiliation, and no external funding; this work was conducted entirely as independent research in Spokane, WA, USA.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+
+\end{document}

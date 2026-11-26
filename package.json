@@ -1,0 +1,30 @@
+{
+  "name": "monodromia",
+  "version": "1.0.0",
+  "description": "MONODROMIA: Non-Hermitian Spectral Knots, Higher-Order Exceptional-Point Monodromy, Generalized Brillouin Zone Collapse, Non-Reciprocal Chase-and-Run Matter, and Fragmented Dipole Quantum Scars — 6-Kernel Lean 4.35.0, Rust, Node.js, WebGL2 & 48 kHz AudioWorklet Observatory.",
+  "type": "module",
+  "main": "src/engine/monodromia-core.js",
+  "license": "Apache-2.0",
+  "author": "Alexander Stephen Donahue <0_0@0thernes.art>",
+  "homepage": "https://0thernes.github.io/monodromia/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/0thernes/monodromia.git"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "verify": "node test/verify.mjs",
+    "test:properties": "node test/properties.mjs",
+    "test:mutants": "node test/mutants.mjs",
+    "test:golden": "node test/golden.mjs",
+    "test:server": "node test/server.mjs",
+    "verify:all": "node test/verify.mjs && node test/properties.mjs && node test/mutants.mjs && node test/golden.mjs && node test/server.mjs",
+    "examples": "node examples/01_gerono_spectral_knots.mjs && node examples/02_ep_petermann_and_gbz.mjs && node examples/03_chiral_cep_and_dipole_scars.mjs",
+    "bench": "node scripts/bench.mjs",
+    "stats": "node scripts/stats_eval.mjs",
+    "pages": "node scripts/build_pages.mjs"
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "experiment": "MONODROMIA Pre-Registered Confirmatory Evaluation",
+  "version": "1.0.0",
+  "seeds": [
+    202601,
+    202698,
+    202795,
+    202892,
+    202989,
+    203086,
+    203183,
+    203280,
+    203377,
+    203474,
+    203571,
+    203668,
+    203765,
+    203862,
+    203959,
+    204056,
+    204153,
+    204250,
+    204347,
+    204444
+  ],
+  "alphaFamilyWise": 0.01,
+  "correction": "Holm-Bonferroni step-down",
+  "test": "Exact paired sign-flip permutation (all 2^20 = 1,048,576 sign assignments)",
+  "hypothesesConfirmed": 4,
+  "hypothesesTotal": 4,
+  "results": [
+    {
+      "id": "H1_ep_petermann_order_drop",
+      "label": "EP_2 SNR_Pet^2 > EP_4 SNR_Pet^2 across random scales",
+      "nSeeds": 20,
+      "wins": 20,
+      "meanTreat": 0.990994,
+      "meanCtrl": 0.915598,
+      "meanDiff": 0.075395,
+      "ci95Diff": [
+        0.03648,
+        0.11431
+      ],
+      "cliffsDelta": 0.725,
+      "hedgesG": 1.0587,
+      "pRaw": 0.0000019073486328125,
+      "pHolm": 0.0000076294,
+      "pRawFormatted": 0.0000019073,
+      "confirmedAlpha001": true
+    },
+    {
+      "id": "H2_fig8_bipolar_skin_split",
+      "label": "Gerono 4_1 noisy OBC bipolar split > Hermitian control",
+      "nSeeds": 20,
+      "wins": 20,
+      "meanTreat": 0.693387,
+      "meanCtrl": 0.007915,
+      "meanDiff": 0.685472,
+      "ci95Diff": [
+        0.682895,
+        0.688049
+      ],
+      "cliffsDelta": 1,
+      "hedgesG": 184.7592,
+      "pRaw": 0.0000019073486328125,
+      "pHolm": 0.0000076294,
+      "pRawFormatted": 0.0000019073,
+      "confirmedAlpha001": true
+    },
+    {
+      "id": "H3_corner_catastrophe_im",
+      "label": "Hatano-Nelson corner max|Im(E)| > reciprocal control",
+      "nSeeds": 20,
+      "wins": 20,
+      "meanTreat": 1.379794,
+      "meanCtrl": 0,
+      "meanDiff": 1.379794,
+      "ci95Diff": [
+        1.338485,
+        1.421104
+      ],
+      "cliffsDelta": 1,
+      "hedgesG": 21.6683,
+      "pRaw": 0.0000019073486328125,
+      "pHolm": 0.0000076294,
+      "pRawFormatted": 0.0000019073,
+      "confirmedAlpha001": true
+    },
+    {
+      "id": "H4_dipole_active_vs_scar",
+      "label": "Dipole active-sector skin asymmetry > frozen scar drift (0)",
+      "nSeeds": 20,
+      "wins": 20,
+      "meanTreat": 0.778212,
+      "meanCtrl": 0,
+      "meanDiff": 0.778212,
+      "ci95Diff": [
+        0.736621,
+        0.819803
+      ],
+      "cliffsDelta": 1,
+      "hedgesG": 12.1382,
+      "pRaw": 0.0000019073486328125,
+      "pHolm": 0.0000076294,
+      "pRawFormatted": 0.0000019073,
+      "confirmedAlpha001": true
+    }
+  ]
+}

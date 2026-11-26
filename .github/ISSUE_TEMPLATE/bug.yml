@@ -1,0 +1,28 @@
+name: Bug Report
+description: Report a reproducible defect in code, tests, server, or build scripts
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: finding_class
+    attributes:
+      label: Finding Class (10-Class Taxonomy)
+      options:
+        - bug
+        - error
+        - issue
+        - problem
+        - concern
+        - dilemma
+        - conflict
+        - gap
+        - hole
+        - blindspot
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Reproduction Steps & Environment
+      description: Exact command, OS, Node/Rust/Python/Lean versions, and observed vs. expected output.
+    validations:
+      required: true

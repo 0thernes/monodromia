@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+title: "MONODROMIA: Machine-Checked Non-Hermitian Spectral Knots, Higher-Order Exceptional-Point Petermann Cancellation, Generalized Brillouin Zone Collapse, Non-Reciprocal Critical Matter, and Plastic-Squared Dipole Scars"
+message: "If you use this software, formal proof suite, or preprint, please cite it using the metadata below."
+type: software
+version: "1.0.0"
+date-released: "2026-11-25"
+license: Apache-2.0
+repository-code: "https://github.com/0thernes/monodromia"
+url: "https://0thernes.github.io/monodromia/"
+authors:
+  - family-names: "Donahue"
+    given-names: "Alexander Stephen"
+    orcid: "https://orcid.org/0009-0006-8168-9648"
+    email: "0_0@0thernes.art"
+    affiliation: "Independent Researcher, Spokane, WA, USA"
+keywords:
+  - non-hermitian-topology
+  - spectral-knots
+  - exceptional-points
+  - petermann-factor
+  - generalized-brillouin-zone
+  - non-reciprocal-phase-transitions
+  - pt-symmetry
+  - hilbert-space-fragmentation
+  - fox-milnor
+  - lean4
+abstract: >-
+  MONODROMIA unifies six non-Hermitian and topological mathematical-physics pillars
+  (Hatano-Nelson GBZ collapse, arbitrary-order EP_n Petermann cancellation, the infinite
+  zero-winding Gerono-Turk's-Head spectral knot family with Lucas determinant tower and
+  5-adic Fox-Milnor non-sliceness, anti-Newtonian critical exceptional points, PT-symmetric
+  intertwining metric collapse, and Plastic-squared dipole scars) with 98 machine-checked
+  zero-Mathlib Lean 4.35.0 declarations audited across six independent kernels, a safe
+  Rust differential oracle, an exact Python Fraction falsifier, pre-registered 20-seed
+  statistics, and a live 3D WebGL2 + 48 kHz AudioWorklet observatory.

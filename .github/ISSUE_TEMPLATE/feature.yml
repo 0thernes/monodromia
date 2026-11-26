@@ -1,0 +1,22 @@
+name: Feature or Formalization Extension
+description: Suggest a new theorem, pillar extension, or observatory capability
+labels: ["gap"]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Target Subsystem
+      options:
+        - lean4
+        - rust
+        - observatory
+        - manuscript
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Technical Specification
+      description: Describe the exact mathematical statement or feature and its verification criterion.
+    validations:
+      required: true

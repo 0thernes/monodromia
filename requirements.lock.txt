@@ -1,0 +1,2 @@
+# MONODROMIA uses ONLY the Python 3.13 standard library across all scripts (zero external PyPI packages).
+# Pinned runtime: Python 3.13.x (see .python-version)

@@ -1,0 +1,24 @@
+# MONODROMIA (`v1.0.0`)
+
+> Machine-checked non-Hermitian spectral knots, higher-order exceptional-point Petermann cancellation, Hatano–Nelson GBZ collapse, non-reciprocal critical exceptional points, PT-symmetric metric collapse, and Plastic-squared dipole quantum scars.
+
+- Author: Alexander Stephen Donahue (Independent Researcher, Spokane, WA, USA; ORCID 0009-0006-8168-9648)
+- Repository: https://github.com/0thernes/monodromia
+- Live Observatory & Lean Blueprint: https://0thernes.github.io/monodromia/
+- License: Apache-2.0 (code), CC-BY-4.0 (manuscript, figures, docs, data)
+
+## Primary Documents
+- [README.md](README.md): Overview, 5-second Lean `#print axioms` audit, 6 pillars, quickstart, and usage
+- [AGENTS.md](AGENTS.md): Canonical instructions for automated agents and verification workflows
+- [CLAIMS.md](CLAIMS.md): Numbered claims (`C1`–`C9`) with verification tier and *What Would Prove Us Wrong* criteria
+- [LIMITATIONS.md](LIMITATIONS.md): Epistemic scope, threats to validity, and literal-vs-metaphor mapping
+- [REPLICATION.md](REPLICATION.md): Clean-clone reproduction protocol and dated replication log
+- [VERIFICATION.md](VERIFICATION.md): Multi-kernel Lean 4.35.0, Rust, Node, Python, and LaTeX audit summary
+- [docs/architecture.md](docs/architecture.md): Architecture, Mermaid diagram, and cross-language verification topology
+- [docs/statement-fidelity.md](docs/statement-fidelity.md): Theorem-to-Lean-to-literature fidelity table
+- [docs/MEGA_ATLAS_CROSSCHECK.md](docs/MEGA_ATLAS_CROSSCHECK.md): Honest `0/1,900` Mega-Atlas scope check
+- [docs/preregistration.md](docs/preregistration.md): Pre-registered 20-seed confirmatory evaluation protocol (`H1`–`H4`)
+- [docs/benchmarks.md](docs/benchmarks.md): Hardware-tagged performance benchmarks and hard latency budgets
+- [docs/threat-model.md](docs/threat-model.md): STRIDE threat model mapped to `test/server.mjs`
+- [dist/Donahue_2026_Monodromia.pdf](dist/Donahue_2026_Monodromia.pdf): Frozen 16-page publication preprint PDF
+- [llms-full.txt](llms-full.txt): Single-file offline context pack concatenating all core documentation

@@ -1,0 +1,21 @@
+{
+  "challenge_module": "PalomarChallenge",
+  "solution_module": "PalomarSolution",
+  "theorem_names": [
+    "Monodromia.Palomar.t1_hatano_nelson_gbz",
+    "Monodromia.Palomar.t2_exceptional_point_petermann",
+    "Monodromia.Palomar.t3a_spectral_knot_obstruction_and_gerono_barrier",
+    "Monodromia.Palomar.t3b_burau_lucas_jones_and_fox_trapezoidal",
+    "Monodromia.Palomar.t4_non_reciprocal_cep_and_chiral_matter",
+    "Monodromia.Palomar.t5_pt_symmetry_and_pseudo_hermitian_metric",
+    "Monodromia.Palomar.t6_dipole_scars_and_plastic_squared_shattering",
+    "Monodromia.Palomar.t7_non_vacuity_sanity",
+    "Monodromia.Palomar.prove_all_monodromia_theorems"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

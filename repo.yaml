@@ -1,0 +1,129 @@
+# MONODROMIA — Build Standard v1.2.0 Compliance Manifest (repo.yaml)
+# Audited automatically by scripts/Audit-Repo.ps1 and scripts/audit-repo.sh
+
+standard: "1.2.0"
+name: "monodromia"
+version: "1.0.0"
+project_type: "research"
+owner: "Alexander Stephen Donahue (0thernes)"
+orcid: "0009-0006-8168-9648"
+license: "Apache-2.0"
+stack:
+  - lean
+  - rust
+  - node
+  - python
+  - latex
+
+flags:
+  public: true
+  package: true
+  visual: true
+  ui: true
+  native: false
+  ai: false
+  personal_data: false
+  service: true
+  deployed: true
+  api: true
+  perf: true
+  concurrent: false
+  numeric: true
+  experimental: true
+  ml: false
+  formal: true
+
+items:
+  # ---- Part A: Repository Structure, Docs, Hygiene & Operations (A01-A45) ----
+  A01: { status: done, evidence: "README.md one-line purpose, 6-pillar summary, 5-second #print axioms audit" }
+  A02: { status: done, evidence: "README.md shields.io & GitHub Actions CI badge ribbon" }
+  A03: { status: done, evidence: "README.md ## Quickstart + zero-dependency clean-clone verification commands" }
+  A04: { status: done, evidence: "README.md ## Usage Examples + 3 runnable examples/ scripts" }
+  A05: { status: done, evidence: "docs/media/social-preview.svg embedded in README.md" }
+  A06: { status: done, evidence: "LICENSE (Apache-2.0) + LICENSE-DOCS (CC-BY-4.0) + REUSE.toml + NOTICE" }
+  A07: { status: done, evidence: "CHANGELOG.md (Keep a Changelog with ## [Unreleased] and ## [1.0.0])" }
+  A08: { status: done, evidence: "VERSION (1.0.0) synchronized across CHANGELOG.md, CITATION.cff, package.json, Cargo.toml, paper/main.tex" }
+  A09: { status: done, evidence: "test/{verify,properties,mutants,golden,server}.mjs + native Rust tests + Python exact oracle" }
+  A10: { status: done, evidence: ".github/workflows/ci.yml informational CI on push to main and v* tags" }
+  A11: { status: done, evidence: ".github/workflows/release.yml triggered on tags: ['v*'] with SHA256SUMS & SLSA" }
+  A12: { status: done, evidence: ".gitignore excluding lean/.lake, native/target, paper/build, _site, .env, caches" }
+  A13: { status: done, evidence: ".gitattributes and .editorconfig enforcing LF/UTF-8 and binary handling" }
+  A14: { status: done, evidence: "CONTRIBUTING.md aligned with solo-dev direct-to-main & 10-class finding workflow" }
+  A15: { status: done, evidence: "CODE_OF_CONDUCT.md" }
+  A16: { status: done, evidence: "SECURITY.md with private disclosure contact 0_0@0thernes.art" }
+  A17: { status: done, evidence: "SUPPORT.md" }
+  A18: { status: done, evidence: ".github/ISSUE_TEMPLATE/{bug,feature,finding}.yml with 10-class dropdown; zero PR templates (R4)" }
+  A19: { status: done, evidence: "GitHub About description, homepage https://0thernes.github.io/monodromia/, and >= 6 topics configured" }
+  A20: { status: done, evidence: "docs/architecture.md with Mermaid multi-layer verification diagram" }
+  A21: { status: done, evidence: "docs/adr/0001..0004 Architecture Decision Records" }
+  A22: { status: done, evidence: "CITATION.cff v1.0.0 with canonical ORCID 0009-0006-8168-9648 (Independent Researcher)" }
+  A23: { status: done, evidence: "Clean linear direct-to-main history with real author identity (0thernes <0_0@0thernes.art>)" }
+  A24: { status: done, evidence: "Zero secrets, build outputs, or >5 MB files tracked" }
+  A25: { status: done, evidence: ".github/workflows/ci.yml cross-platform matrix (ubuntu-24.04, macos-latest, windows-latest)" }
+  A26: { status: done, evidence: "docs/media/social-preview.svg (1280x640 vector social banner)" }
+  A27: { status: done, evidence: ".github/workflows/pages.yml deploying Live 3D WebGL2 Observatory + /blueprint/ via deploy-pages" }
+  A28: { status: done, evidence: "package.json + pyproject.toml + native/Cargo.toml manifests (zero runtime deps)" }
+  A29: { status: done, evidence: "ROADMAP.md with active v1.0.0 milestones and v1.1+ planned extensions" }
+  A30: { status: done, evidence: ".github/labels.tsv with all 10 finding classes synced to GitHub labels" }
+  A31: { status: done, evidence: "justfile with reproduce/test/examples/rust/falsify/stats/lean/paper/pages/checksums/audit/serve/rollback" }
+  A32: { status: done, evidence: "AGENTS.md (<32 KiB canonical), CLAUDE.md, GEMINI.md, .cursor/rules/build-standard.mdc, llms.txt, llms-full.txt" }
+  A33: { status: done, evidence: ".env.example + docs/configuration.md + server.mjs fail-fast env validation" }
+  A34: { status: done, evidence: "server.mjs GET /healthz JSON probe + structured LOG_FORMAT=json error logging" }
+  A35: { status: done, evidence: "docs/operations.md documenting git bundle backup, 0thernes-research-archive pin, and Software Heritage mirror" }
+  A36: { status: done, evidence: "justfile rollback target + docs/operations.md forward-revert runbook" }
+  A37: { status: done, evidence: "scripts/bench.mjs, results/perf-benchmarks.json, docs/benchmarks.md (5/5 kernels within hard budgets)" }
+  A38: { status: done, evidence: "Accessible semantic controls, keyboard navigation, high-contrast palettes, ARIA live status in src/web/" }
+  A39: { status: done, evidence: "NOTICE documenting zero third-party runtime dependencies & build toolchain licenses" }
+  A40: { status: n/a, reason: "Not a generative AI/LLM inference application (ai: false)" }
+  A41: { status: done, evidence: "UPGRADING.md covering v1.0.0 API and Lean contract stability guarantees" }
+  A42: { status: done, evidence: "Status: active badge and explicit Maintenance Status in README.md and ROADMAP.md" }
+  A43: { status: done, evidence: "examples/{README.md,01_gerono_spectral_knots.mjs,02_ep_petermann_and_gbz.mjs,03_chiral_cep_and_dipole_scars.mjs}" }
+  A44: { status: done, evidence: "docs/faq.md (6 skeptical Q&As) and docs/glossary.md" }
+  A45: { status: n/a, reason: "Zero personal data, accounts, or telemetry collected (personal_data: false)" }
+
+  # ---- Part B: Scientific Verification, Formal Proofs & Rigor (B01-B45) ----
+  B01: { status: done, evidence: "justfile reproduce target runs full test/examples/rust/falsify/stats/lean/paper/pages pipeline" }
+  B02: { status: done, evidence: "native/Cargo.lock + requirements.lock.txt + lean/lake-manifest.json + lean/lean-toolchain pinned" }
+  B03: { status: done, evidence: "Deterministic seeded PRNG in test/properties.mjs, scripts/stats_eval.mjs, and native/src/lib.rs" }
+  B04: { status: done, evidence: "CLAIMS.md ledger mapping C1-C9 to verification tiers, commands, artifacts & falsification triggers" }
+  B05: { status: done, evidence: "test/verify.mjs (15 tests across all 6 pillars) + native Rust tests + Python exact falsifier" }
+  B06: { status: done, evidence: "Negative-input & adversarial tests in test/verify.mjs, test/server.mjs, and lean/MonodromiaProofs/AdversarialTests.lean" }
+  B07: { status: done, evidence: "Permanent B07 regression test in test/verify.mjs + Mutant M7 for Lean-caught PT metric sign bug" }
+  B08: { status: done, evidence: "test/golden.mjs locked bit-for-bit against test/golden/invariants.snapshot.json" }
+  B09: { status: done, evidence: "test/server.mjs 7-test HTTP contract suite (/healthz, 200, 400, 403, 404, 405, CSP, EIO)" }
+  B10: { status: done, evidence: "test/properties.mjs runs 7 prop_check suites totaling 2,400 deterministic property trials" }
+  B11: { status: done, evidence: "test/verify.mjs runs differential cross-check against compiled safe-Rust binary (native/)" }
+  B12: { status: done, evidence: "scripts/verify_exact.py independent Python Fraction/int exact oracle across all 6 pillars" }
+  B13: { status: done, evidence: "test/mutants.mjs kills 8/8 planted mathematical defects (100.0% kill rate)" }
+  B14: { status: done, evidence: "test/properties.mjs metamorphic invariance checks (scaling, palindromic mirror, gauge step, dipole symmetry)" }
+  B15: { status: n/a, reason: "Zero C/C++/asm or unsafe code (native: false); safe Rust still runs 512 deterministic fuzz cases in CI" }
+  B16: { status: n/a, reason: "Zero C/C++/asm or unsafe code (native: false; native/ enforces #![forbid(unsafe_code)])" }
+  B17: { status: done, evidence: "ruff, cargo clippy -- -D warnings, and node --check configured in pyproject.toml & CI" }
+  B18: { status: done, evidence: "mypy (pyproject.toml), jsconfig.json (checkJs), and cargo check in CI" }
+  B19: { status: n/a, reason: "Single-threaded deterministic JS/Rust core with lock-free AudioWorklet ring (concurrent: false)" }
+  B20: { status: done, evidence: "Flat Float64Array QR stability checks, finite/bounds guards & exact-arithmetic IEEE-754 threshold proof (Pillar I)" }
+  B21: { status: done, evidence: "test/server.mjs injects disk EIO read failure -> verifies clean HTTP 500, stderr log, and server survival" }
+  B22: { status: done, evidence: "lean/ zero-Mathlib Lean 4.35.0 suite (98 decls, 0 sorry) + 6-kernel lake comparator --paranoid" }
+  B23: { status: n/a, reason: "Formal verification uses Lean 4.35.0 theorem proving (B22) rather than TLA+/SPIN model checking" }
+  B24: { status: n/a, reason: "Formal verification uses Lean 4.35.0 (B22) rather than Dafny/F*" }
+  B25: { status: n/a, reason: "Zero C/unsafe code; Lean 4 6-kernel comparator + Rust forbid(unsafe_code) provide formal & memory soundness" }
+  B26: { status: done, evidence: "docs/benchmarks.md + scripts/bench.mjs + results/perf-benchmarks.json with hardware specs & budgets" }
+  B27: { status: done, evidence: "docs/benchmarks.md documents 29x QR optimization, JIT variance, and CI report-only benchmark tracking" }
+  B28: { status: done, evidence: "scripts/stats_eval.mjs 20-seed paired treatment-vs-control design (H1-H4)" }
+  B29: { status: done, evidence: "scripts/stats_eval.mjs exact paired sign-flip permutation test over all 2^20 = 1,048,576 assignments" }
+  B30: { status: done, evidence: "scripts/stats_eval.mjs reports 95% CIs, non-parametric Cliff's delta, and Hedges' g" }
+  B31: { status: done, evidence: "scripts/stats_eval.mjs applies Holm-Bonferroni FWER correction across M=4 hypotheses (p_Holm = 7.63e-6)" }
+  B32: { status: done, evidence: "docs/preregistration.md locks H1-H4 hypotheses, seeds, permutation test & alpha = 0.01" }
+  B33: { status: n/a, reason: "No machine-learning models or train/test splits (ml: false)" }
+  B34: { status: n/a, reason: "Not an AI/LLM inference application (ai: false)" }
+  B35: { status: done, evidence: "Report-only gitleaks secret scan in .github/workflows/ci.yml (continue-on-error: true)" }
+  B36: { status: done, evidence: "docs/threat-model.md STRIDE matrix mapped 1-to-1 to test/server.mjs & CI" }
+  B37: { status: done, evidence: "MANIFEST.sha256 + .github/workflows/release.yml SHA256SUMS" }
+  B38: { status: done, evidence: ".github/workflows/ci.yml & release.yml actions/attest-build-provenance@v2 SLSA attestations" }
+  B39: { status: done, evidence: "data/MANIFEST.sha256 covering data/gerono_knot_table.json & data/dipole_scar_counts.json verified in CI" }
+  B40: { status: done, evidence: "docs/run-log.md append-only chronological execution & verification trail" }
+  B41: { status: done, evidence: "LIMITATIONS.md + README.md ## Limitations with explicit literal-vs-metaphor table" }
+  B42: { status: done, evidence: "CLAIMS.md includes explicit 'What Would Prove Us Wrong' falsification column for every claim C1-C9" }
+  B43: { status: done, evidence: "REPLICATION.md specifies exact clean-clone commands, toolchain pins, and numerical tolerances" }
+  B44: { status: done, evidence: "REPLICATION.md dated replication log table recording local Windows & GitHub Actions runs" }
+  B45: { status: done, evidence: "docs/reviews/2026-11-25-hardening-cycles.md 3-cycle, 10-class forensic hardening & 10-pass red-team dossier" }

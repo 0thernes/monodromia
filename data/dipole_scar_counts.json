@@ -1,0 +1,200 @@
+{
+  "dataset": "MONODROMIA Exact 4-Site Dipole-Conserving Frozen Scar Counts",
+  "version": "1.0.0",
+  "recurrence": "Z(L) = Z(L-1) + Z(L-2) + Z(L-4) for L >= 5",
+  "asymptotic_growth_base": 1.754877666247,
+  "rows": [
+    {
+      "L": 1,
+      "hilbert_dim_2_pow_L": 2,
+      "exact_frozen_scars_Z_L": 2,
+      "ratio_Z_L_over_Z_L_minus_1": null,
+      "plastic_squared_limit": 1.75487767,
+      "nhse_outgoing_weight": 0
+    },
+    {
+      "L": 2,
+      "hilbert_dim_2_pow_L": 4,
+      "exact_frozen_scars_Z_L": 4,
+      "ratio_Z_L_over_Z_L_minus_1": 2.0,
+      "plastic_squared_limit": 1.75487767,
+      "nhse_outgoing_weight": 0
+    },
+    {
+      "L": 3,
+      "hilbert_dim_2_pow_L": 8,
+      "exact_frozen_scars_Z_L": 8,
+      "ratio_Z_L_over_Z_L_minus_1": 2.0,
+      "plastic_squared_limit": 1.75487767,
+      "nhse_outgoing_weight": 0
+    },
+    {
+      "L": 4,
+      "hilbert_dim_2_pow_L": 16,
+      "exact_frozen_scars_Z_L": 14,
+      "ratio_Z_L_over_Z_L_minus_1": 1.75,
+      "plastic_squared_limit": 1.75487767,
+      "nhse_outgoing_weight": 0
+    },
+    {
+      "L": 5,
+      "hilbert_dim_2_pow_L": 32,
+      "exact_frozen_scars_Z_L": 24,
+      "ratio_Z_L_over_Z_L_minus_1": 1.71428571,
+      "plastic_squared_limit": 1.75487767,
+      "nhse_outgoing_weight": 0
+    },
+    {
+      "L": 6,
+      "hilbert_dim_2_pow_L": 64,
+      "exact_frozen_scars_Z_L": 42,
+      "ratio_Z_L_over_Z_L_minus_1": 1.75,
+      "plastic_squared_limit": 1.75487767,
+      "nhse_outgoing_weight": 0
+    },
+    {
+      "L": 7,
+      "hilbert_dim_2_pow_L": 128,
+      "exact_frozen_scars_Z_L": 74,
+      "ratio_Z_L_over_Z_L_minus_1": 1.76190476,
+      "plastic_squared_limit": 1.75487767,
+      "nhse_outgoing_weight": 0
+    },
+    {
+      "L": 8,
+      "hilbert_dim_2_pow_L": 256,
+      "exact_frozen_scars_Z_L": 130,
+      "ratio_Z_L_over_Z_L_minus_1": 1.75675676,
+      "plastic_squared_limit": 1.75487767,
+      "nhse_outgoing_weight": 0
+    },
+    {
+      "L": 9,
+      "hilbert_dim_2_pow_L": 512,
+      "exact_frozen_scars_Z_L": 228,
+      "ratio_Z_L_over_Z_L_minus_1": 1.75384615,
+      "plastic_squared_limit": 1.75487767,
+      "nhse_outgoing_weight": 0
+    },
+    {
+      "L": 10,
+      "hilbert_dim_2_pow_L": 1024,
+      "exact_frozen_scars_Z_L": 400,
+      "ratio_Z_L_over_Z_L_minus_1": 1.75438596,
+      "plastic_squared_limit": 1.75487767,
+      "nhse_outgoing_weight": 0
+    },
+    {
+      "L": 11,
+      "hilbert_dim_2_pow_L": 2048,
+      "exact_frozen_scars_Z_L": 702,
+      "ratio_Z_L_over_Z_L_minus_1": 1.755,
+      "plastic_squared_limit": 1.75487767,
+      "nhse_outgoing_weight": 0
+    },
+    {
+      "L": 12,
+      "hilbert_dim_2_pow_L": 4096,
+      "exact_frozen_scars_Z_L": 1232,
+      "ratio_Z_L_over_Z_L_minus_1": 1.75498575,
+      "plastic_squared_limit": 1.75487767,
+      "nhse_outgoing_weight": 0
+    },
+    {
+      "L": 13,
+      "hilbert_dim_2_pow_L": 8192,
+      "exact_frozen_scars_Z_L": 2162,
+      "ratio_Z_L_over_Z_L_minus_1": 1.75487013,
+      "plastic_squared_limit": 1.75487767,
+      "nhse_outgoing_weight": 0
+    },
+    {
+      "L": 14,
+      "hilbert_dim_2_pow_L": 16384,
+      "exact_frozen_scars_Z_L": 3794,
+      "ratio_Z_L_over_Z_L_minus_1": 1.75485661,
+      "plastic_squared_limit": 1.75487767,
+      "nhse_outgoing_weight": 0
+    },
+    {
+      "L": 15,
+      "hilbert_dim_2_pow_L": 32768,
+      "exact_frozen_scars_Z_L": 6658,
+      "ratio_Z_L_over_Z_L_minus_1": 1.75487612,
+      "plastic_squared_limit": 1.75487767,
+      "nhse_outgoing_weight": 0
+    },
+    {
+      "L": 16,
+      "hilbert_dim_2_pow_L": 65536,
+      "exact_frozen_scars_Z_L": 11684,
+      "ratio_Z_L_over_Z_L_minus_1": 1.75488135,
+      "plastic_squared_limit": 1.75487767,
+      "nhse_outgoing_weight": 0
+    },
+    {
+      "L": 17,
+      "hilbert_dim_2_pow_L": 131072,
+      "exact_frozen_scars_Z_L": 20504,
+      "ratio_Z_L_over_Z_L_minus_1": 1.75487847,
+      "plastic_squared_limit": 1.75487767,
+      "nhse_outgoing_weight": 0
+    },
+    {
+      "L": 18,
+      "hilbert_dim_2_pow_L": 262144,
+      "exact_frozen_scars_Z_L": 35982,
+      "ratio_Z_L_over_Z_L_minus_1": 1.7548771,
+      "plastic_squared_limit": 1.75487767,
+      "nhse_outgoing_weight": 0
+    },
+    {
+      "L": 19,
+      "hilbert_dim_2_pow_L": 524288,
+      "exact_frozen_scars_Z_L": 63144,
+      "ratio_Z_L_over_Z_L_minus_1": 1.75487744,
+      "plastic_squared_limit": 1.75487767,
+      "nhse_outgoing_weight": 0
+    },
+    {
+      "L": 20,
+      "hilbert_dim_2_pow_L": 1048576,
+      "exact_frozen_scars_Z_L": 110810,
+      "ratio_Z_L_over_Z_L_minus_1": 1.75487774,
+      "plastic_squared_limit": 1.75487767,
+      "nhse_outgoing_weight": 0
+    },
+    {
+      "L": 21,
+      "hilbert_dim_2_pow_L": 2097152,
+      "exact_frozen_scars_Z_L": 194458,
+      "ratio_Z_L_over_Z_L_minus_1": 1.75487772,
+      "plastic_squared_limit": 1.75487767,
+      "nhse_outgoing_weight": 0
+    },
+    {
+      "L": 22,
+      "hilbert_dim_2_pow_L": 4194304,
+      "exact_frozen_scars_Z_L": 341250,
+      "ratio_Z_L_over_Z_L_minus_1": 1.75487766,
+      "plastic_squared_limit": 1.75487767,
+      "nhse_outgoing_weight": 0
+    },
+    {
+      "L": 23,
+      "hilbert_dim_2_pow_L": 8388608,
+      "exact_frozen_scars_Z_L": 598852,
+      "ratio_Z_L_over_Z_L_minus_1": 1.75487766,
+      "plastic_squared_limit": 1.75487767,
+      "nhse_outgoing_weight": 0
+    },
+    {
+      "L": 24,
+      "hilbert_dim_2_pow_L": 16777216,
+      "exact_frozen_scars_Z_L": 1050912,
+      "ratio_Z_L_over_Z_L_minus_1": 1.75487767,
+      "plastic_squared_limit": 1.75487767,
+      "nhse_outgoing_weight": 0
+    }
+  ]
+}

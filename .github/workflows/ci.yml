@@ -25,11 +25,11 @@ jobs:
         os: [ubuntu-24.04, macos-latest, windows-latest]
     timeout-minutes: 25
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: "22"
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.13"
       - name: Run Node full suite (15 core, 2,400 props, 8/8 mutants, golden, 7 STRIDE/EIO)
@@ -60,7 +60,7 @@ jobs:
         os: [ubuntu-24.04, windows-latest]
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Install Rust toolchain
         uses: dtolnay/rust-toolchain@stable
         with:
@@ -79,7 +79,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Install elan, Lean 4.35.0 & bubblewrap
         run: |
           sudo apt-get update && sudo apt-get install -y bubblewrap
@@ -125,7 +125,7 @@ jobs:
           sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
           lake comparator --config comparator.json --paranoid
       - name: SLSA build provenance attestation for Lean audit log
-        uses: actions/attest-build-provenance@v2
+        uses: actions/attest-build-provenance@v4
         continue-on-error: true
         with:
           subject-path: results/lean-audit-ci.log
@@ -135,8 +135,8 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.13"
       - name: Install Tectonic
@@ -147,14 +147,14 @@ jobs:
       - name: Compile paper/main.tex (zero warnings) & verify standalone arXiv tarball
         run: python scripts/package_dist.py
       - name: SLSA build provenance attestation for frozen PDF & arXiv tarball
-        uses: actions/attest-build-provenance@v2
+        uses: actions/attest-build-provenance@v4
         continue-on-error: true
         with:
           subject-path: |
             dist/Donahue_2026_Monodromia.pdf
             dist/arxiv_submission.tar.gz
       - name: Upload compiled manuscript PDF artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: Donahue_2026_Monodromia
           path: dist/Donahue_2026_Monodromia.pdf
@@ -164,13 +164,13 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: "22"
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.13"
       - name: Node syntax check (report-only)

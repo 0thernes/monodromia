@@ -1,3 +1,5 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# SPDX-License-Identifier: Apache-2.0
 version: v0.4
 release_version: 1.0.0
 project:
@@ -20,10 +22,11 @@ project:
     not formalized. The related atlas problems (CM-018, FLD-060, GEOM-038, GEOM-039, GEOM-046, CM-043,
     CM-045, QM-017) remain open; these results are not partial cases of them.'
   authors:
-  - Alexander Stephen Donahue (ORCID 0009-0006-8168-9648, Independent Researcher, Spokane, WA, USA)
+  - Alexander Stephen Donahue
   responsible_maintainers:
-  - Alexander Stephen Donahue (@0thernes, ORCID 0009-0006-8168-9648, 0_0@0thernes.art)
+  - Alexander Stephen Donahue
   license: Apache-2.0
+  orcid: 0009-0006-8168-9648
 classification:
   arxiv:
   - math-ph

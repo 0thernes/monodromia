@@ -1,0 +1,40 @@
+{
+  "title": "MONODROMIA: Machine-Checked Non-Hermitian Spectral Knots, Higher-Order Exceptional-Point Petermann Cancellation, Generalized Brillouin Zone Collapse, Non-Reciprocal Critical Matter, and Plastic-Squared Dipole Scars",
+  "description": "Unifies six coupled non-Hermitian and topological frontiers across 98 zero-Mathlib Lean 4.35.0 declarations (Lean kernel; the 9 comparator targets and their dependency closure also passed 6 kernel checks via lake comparator --paranoid): (I) arbitrary-N Hatano-Nelson cleared-denominator imaginary-gauge similarity, zero-energy Chebyshev parity, literal 3x3/4x4 dual-corner determinant bridge, and a cleared-denominator zero-energy corner identity, conditional on the dual-corner determinant formula (kernel-checked for N=3,4 only) (CM-018); (II) arbitrary-order EP_n nilpotency, strict 1D coalescence, cyclic Puiseux eigenvectors, and for the n x n Jordan block with corner perturbation w^n (integer w): <L,R>^2 = n^2 q^(n-1), |L|^2|R|^2 = S_n(q)^2, S_n(q)^2 > 1 and S_n(q) < S_(n+1)(q) with q = w^2 (kernel-checked); the ratio SNR_Pet^2 = 1/S_n(q)^2 is formed on paper (leading-order scaling known: Wiersig 2023); (III) the arithmetic step 2m+1 <= 2R iff m+1 <= R of a paper-level 2-band hopping-range bound (the Hamiltonian statement is not formalized), the infinite 3-band Gerono-Turk's-Head spectral-knot and Borromean-link family with universal gap >= sqrt(3), the integer inequality -15390D-2808c2-54c4 <= -12528D < 0 (kernel-checked), from which the paper derives Re(Delta) <= -783/4 and zero discriminant winding (not formalized), the identities tr(M^p) = L_2p, -det(I-M^p) = L_2p-2 for M=[[2,1],[1,1]] and the fact that L_4m-2 is never a square (known values: OEIS A004146); via the Fox-Milnor condition (not formalized) the even-p closures that are knots (3 not dividing p) are not slice, explicit TL_3 closure brackets of (s1 s2^-1)^p for p=1..4 and of s1^3 s2 versus its mirror (identification with Jones polynomials of table knots not formalized; no bearing on GEOM-039), and trapezoidality of the hard-coded lists [1,...,1] and [p,2p+1,p] (stated, not formalized, to be Alexander coefficient vectors of T(2,2m+1) and of one twist-knot family; two-bridge cases already settled); (IV) ...",
+  "upload_type": "software",
+  "license": "apache-2.0",
+  "creators": [
+    {
+      "name": "Donahue, Alexander Stephen",
+      "affiliation": "Independent Researcher, Spokane, WA, USA",
+      "orcid": "0009-0006-8168-9648"
+    }
+  ],
+  "keywords": [
+    "Mathematical Physics",
+    "Non-Hermitian Topology",
+    "Knot Theory",
+    "Formal Verification",
+    "Lean 4",
+    "Palomar Registry",
+    "open research"
+  ],
+  "notes": "Code and Lean 4.35.0 proofs are licensed under Apache-2.0; manuscripts and figures are licensed under CC-BY-4.0. Independent research preprint (v1.0.0); not externally peer-reviewed. AI tools (Antigravity / Google DeepMind) assisted under human direction and audit. Software Heritage snapshot: swh:1:snp:c2071e6233ff31c36dab1392682036763a15c851.",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/0thernes/monodromia",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://0thernes.github.io/monodromia/",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://archive.softwareheritage.org/swh:1:snp:c2071e6233ff31c36dab1392682036763a15c851",
+      "relation": "isIdenticalTo",
+      "scheme": "url"
+    }
+  ]
+}

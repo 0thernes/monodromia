@@ -1,163 +1,166 @@
-# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
-# SPDX-License-Identifier: Apache-2.0
-version: "v0.4"
-release_version: "1.0.0"
-
+version: v0.4
+release_version: 1.0.0
 project:
-  name: "MONODROMIA: Non-Hermitian Spectral Knots, Higher-Order Exceptional-Point Monodromy, Generalized Brillouin Zone Collapse, Non-Reciprocal Chase-and-Run Matter, and Fragmented Dipole Quantum Scars"
-  description: >-
-    Zero-Mathlib Lean 4.35.0 proofs of 98 audited declarations: integer, Gaussian-integer
-    and Laurent-polynomial identities and inequalities for six known models. (I) Hatano-Nelson
-    chain: imaginary-gauge intertwining for all N, zero-energy values, the dual-corner
-    determinant formula for N = 3, 4, and a cleared-denominator corner identity. (II)
-    Corner-perturbed Jordan block: eigenvector identities <L,R>^2 = n^2 q^(n-1),
-    |L|^2 |R|^2 = S_n(q)^2 and inequalities on S_n(q); the Petermann SNR ratio is formed on
-    paper. (III) Lemniscate (Turk's-head) 3-strand braid family: the arithmetic step
-    2m+1 <= 2R iff m+1 <= R, an integer inequality behind the paper's discriminant barrier,
-    the reduced Burau braid relation, Lucas trace and determinant identities for
-    [[2,1],[1,1]]^p, non-squareness of L_{4m}-2, TL_3 closure brackets of fixed braid words,
-    and trapezoidality of two hard-coded coefficient lists. (IV) Non-reciprocal 2x2 system:
-    discriminant sign, nilpotency at zero discriminant, and a pointwise field identity.
-    (V) PT dimer: intertwining metric and its positivity over Z[i]. (VI) 4-site dipole gate:
-    charge and dipole conservation, a recurrence matching the frozen-string count for L <= 6,
-    a cubic factorization over Int, and 2Z(L) < Z(L+4). The identification with Bloch
-    Hamiltonians, knot invariants, sliceness, winding numbers, Petermann SNR, metrics and
-    growth rates is argued on paper, not formalized. The related atlas problems (CM-018,
-    FLD-060, GEOM-038, GEOM-039, GEOM-046, CM-043, CM-045, QM-017) remain open; these results
-    are not partial cases of them.
+  name: 'MONODROMIA: Non-Hermitian Spectral Knots, Higher-Order Exceptional-Point Monodromy, Generalized
+    Brillouin Zone Collapse, Non-Reciprocal Chase-and-Run Matter, and Fragmented Dipole Quantum Scars'
+  description: 'Zero-Mathlib Lean 4.35.0 proofs of 98 audited declarations: integer, Gaussian-integer
+    and Laurent-polynomial identities and inequalities for six known models. (I) Hatano-Nelson chain:
+    imaginary-gauge intertwining for all N, zero-energy values, the dual-corner determinant formula for
+    N = 3, 4, and a cleared-denominator corner identity. (II) Corner-perturbed Jordan block: eigenvector
+    identities <L,R>^2 = n^2 q^(n-1), |L|^2 |R|^2 = S_n(q)^2 and inequalities on S_n(q); the Petermann
+    SNR ratio is formed on paper. (III) Lemniscate (Turk''s-head) 3-strand braid family: the arithmetic
+    step 2m+1 <= 2R iff m+1 <= R, an integer inequality behind the paper''s discriminant barrier, the
+    reduced Burau braid relation, Lucas trace and determinant identities for [[2,1],[1,1]]^p, non-squareness
+    of L_{4m}-2, TL_3 closure brackets of fixed braid words, and trapezoidality of two hard-coded coefficient
+    lists. (IV) Non-reciprocal 2x2 system: discriminant sign, nilpotency at zero discriminant, and a pointwise
+    field identity. (V) PT dimer: intertwining metric and its positivity over Z[i]. (VI) 4-site dipole
+    gate: charge and dipole conservation, a recurrence matching the frozen-string count for L <= 6, a
+    cubic factorization over Int, and 2Z(L) < Z(L+4). The identification with Bloch Hamiltonians, knot
+    invariants, sliceness, winding numbers, Petermann SNR, metrics and growth rates is argued on paper,
+    not formalized. The related atlas problems (CM-018, FLD-060, GEOM-038, GEOM-039, GEOM-046, CM-043,
+    CM-045, QM-017) remain open; these results are not partial cases of them.'
   authors:
-    - name: "Alexander S. Donahue"
-      orcid: "0009-0006-8168-9648"
-      email: "0_0@0thernes.art"
-      affiliation: "Independent Researcher, Spokane, WA, USA"
+  - Alexander Stephen Donahue (ORCID 0009-0006-8168-9648, Independent Researcher, Spokane, WA, USA)
   responsible_maintainers:
-    - name: "Alexander S. Donahue"
-      github: "0thernes"
-      orcid: "0009-0006-8168-9648"
-      email: "0_0@0thernes.art"
-  license: "Apache-2.0"
-
+  - Alexander Stephen Donahue (@0thernes, ORCID 0009-0006-8168-9648, 0_0@0thernes.art)
+  license: Apache-2.0
 classification:
   arxiv:
-    - "math-ph"
-    - "cond-mat.mes-hall"
-    - "math.GT"
-    - "quant-ph"
-    - "cs.LO"
+  - math-ph
+  - cond-mat.mes-hall
+  - math.GT
+  - quant-ph
+  - cs.LO
   msc2020:
-    - "47A10"
-    - "57K10"
-    - "20F36"
-    - "82C26"
-    - "81Q12"
-    - "03B35"
-
+  - 47A10
+  - 57K10
+  - 20F36
+  - 82C26
+  - 81Q12
+  - 03B35
 sources:
-  - title: "MONODROMIA: Non-Hermitian Spectral Knots, Exceptional-Point Petermann Cancellation, Anti-Newtonian Chase-and-Run Bifurcations, and Plastic-Squared Dipole Quantum Scars (v1.0.0)"
-    authors:
-      - "Alexander S. Donahue"
-    id: "https://github.com/0thernes/monodromia"
-    type: "original-proof"
-    relationship: "other"
-    note: >-
-      Original zero-Mathlib Lean 4.35.0 formalization, native Rust + Node.js + Python exact
-      differential verification engines, real-time WebGL2 + 48 kHz AudioWorklet observatory,
-      and AMS-LaTeX preprint. No external peer review or arXiv ID is claimed prior to confirmation.
-
+- title: 'MONODROMIA: Non-Hermitian Spectral Knots, Exceptional-Point Petermann Cancellation, Anti-Newtonian
+    Chase-and-Run Bifurcations, and Plastic-Squared Dipole Quantum Scars (v1.0.0)'
+  authors:
+  - Alexander S. Donahue
+  id: https://github.com/0thernes/monodromia
+  type: original-proof
+  relationship: other
+  note: Original zero-Mathlib Lean 4.35.0 formalization, native Rust + Node.js + Python exact differential
+    verification engines, real-time WebGL2 + 48 kHz AudioWorklet observatory, and AMS-LaTeX preprint.
+    No external peer review or arXiv ID is claimed prior to confirmation.
 related_formalizations: []
-
 status:
-  scope: >-
-    Zero-Mathlib Lean 4.35.0 proofs of the algebraic core of the 6 pillars, 7 non-vacuity
-    witnesses, 7 adversarial false-variant refutations, and 9 Palomar comparator targets
-    (98 audited declarations total). Not formalized inside Lean: the identification of these
-    identities with Bloch Hamiltonians, knot determinants, sliceness, Alexander and Jones
-    polynomials, winding numbers, Petermann SNR, pseudo-Hermitian metrics, the frozen-state
-    count for all L and the rho^2 growth rate; floating-point QR eigensolvers; 2D PDE
-    numerical integration; and the open atlas problems. Known issues (a vacuous rho conjunct
-    in T6, scalar-only PT conjuncts in T5) are listed in ERRATA.md.
+  scope: 'Zero-Mathlib Lean 4.35.0 proofs of the algebraic core of the 6 pillars, 7 non-vacuity witnesses,
+    7 adversarial false-variant refutations, and 9 Palomar comparator targets (98 audited declarations
+    total). Not formalized inside Lean: the identification of these identities with Bloch Hamiltonians,
+    knot determinants, sliceness, Alexander and Jones polynomials, winding numbers, Petermann SNR, pseudo-Hermitian
+    metrics, the frozen-state count for all L and the rho^2 growth rate; floating-point QR eigensolvers;
+    2D PDE numerical integration; and the open atlas problems. Known issues (a vacuous rho conjunct in
+    T6, scalar-only PT conjuncts in T5) are listed in ERRATA.md.'
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
-    - "propext"
-    - "Classical.choice"
-    - "Quot.sound"
+  - propext
+  - Classical.choice
+  - Quot.sound
   main_results:
-    - declaration: "Monodromia.Palomar.t1_hatano_nelson_gbz"
-      file: "lean/PalomarSolution.lean"
-      sorry_count: 0
-      axioms: ["propext", "Classical.choice", "Quot.sound"]
-      comparator_config: "lean/comparator.json"
-    - declaration: "Monodromia.Palomar.t2_exceptional_point_petermann"
-      file: "lean/PalomarSolution.lean"
-      sorry_count: 0
-      axioms: ["propext", "Classical.choice", "Quot.sound"]
-      comparator_config: "lean/comparator.json"
-    - declaration: "Monodromia.Palomar.t3a_spectral_knot_obstruction_and_gerono_barrier"
-      file: "lean/PalomarSolution.lean"
-      sorry_count: 0
-      axioms: ["propext", "Classical.choice", "Quot.sound"]
-      comparator_config: "lean/comparator.json"
-    - declaration: "Monodromia.Palomar.t3b_burau_lucas_jones_and_fox_trapezoidal"
-      file: "lean/PalomarSolution.lean"
-      sorry_count: 0
-      axioms: ["propext", "Classical.choice", "Quot.sound"]
-      comparator_config: "lean/comparator.json"
-    - declaration: "Monodromia.Palomar.t4_non_reciprocal_cep_and_chiral_matter"
-      file: "lean/PalomarSolution.lean"
-      sorry_count: 0
-      axioms: ["propext", "Classical.choice", "Quot.sound"]
-      comparator_config: "lean/comparator.json"
-    - declaration: "Monodromia.Palomar.t5_pt_symmetry_and_pseudo_hermitian_metric"
-      file: "lean/PalomarSolution.lean"
-      sorry_count: 0
-      axioms: ["propext", "Classical.choice", "Quot.sound"]
-      comparator_config: "lean/comparator.json"
-    - declaration: "Monodromia.Palomar.t6_dipole_scars_and_plastic_squared_shattering"
-      file: "lean/PalomarSolution.lean"
-      sorry_count: 0
-      axioms: ["propext", "Classical.choice", "Quot.sound"]
-      comparator_config: "lean/comparator.json"
-    - declaration: "Monodromia.Palomar.t7_non_vacuity_sanity"
-      file: "lean/PalomarSolution.lean"
-      sorry_count: 0
-      axioms: ["propext", "Classical.choice", "Quot.sound"]
-      comparator_config: "lean/comparator.json"
-    - declaration: "Monodromia.Palomar.prove_all_monodromia_theorems"
-      file: "lean/PalomarSolution.lean"
-      sorry_count: 0
-      axioms: ["propext", "Classical.choice", "Quot.sound"]
-      comparator_config: "lean/comparator.json"
-
+  - declaration: Monodromia.Palomar.t1_hatano_nelson_gbz
+    file: lean/PalomarSolution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: lean/comparator.json
+  - declaration: Monodromia.Palomar.t2_exceptional_point_petermann
+    file: lean/PalomarSolution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: lean/comparator.json
+  - declaration: Monodromia.Palomar.t3a_spectral_knot_obstruction_and_gerono_barrier
+    file: lean/PalomarSolution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: lean/comparator.json
+  - declaration: Monodromia.Palomar.t3b_burau_lucas_jones_and_fox_trapezoidal
+    file: lean/PalomarSolution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: lean/comparator.json
+  - declaration: Monodromia.Palomar.t4_non_reciprocal_cep_and_chiral_matter
+    file: lean/PalomarSolution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: lean/comparator.json
+  - declaration: Monodromia.Palomar.t5_pt_symmetry_and_pseudo_hermitian_metric
+    file: lean/PalomarSolution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: lean/comparator.json
+  - declaration: Monodromia.Palomar.t6_dipole_scars_and_plastic_squared_shattering
+    file: lean/PalomarSolution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: lean/comparator.json
+  - declaration: Monodromia.Palomar.t7_non_vacuity_sanity
+    file: lean/PalomarSolution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: lean/comparator.json
+  - declaration: Monodromia.Palomar.prove_all_monodromia_theorems
+    file: lean/PalomarSolution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: lean/comparator.json
 automation:
   methods:
-    - method: "manual"
-      notes: "Alexander S. Donahue directed the research scope, epistemic boundaries, verification gates, and audit acceptance criteria, and bears sole responsibility for the published artifact."
-    - method: "agent"
-      models:
-        - "Gemini (Antigravity)"
-      framework: "Antigravity"
-      notes: >-
-        Assisted with Lean 4.35.0 formalization, derivation of the companion-matrix realization of
-        the known lemniscate braid family (Bode et al. 2017; determinants in OEIS A004146) and of the
-        dipole frozen-string recurrence (sequence in OEIS A164394), multi-language Rust/Node/Python
-        differential engines, WebGL2 observatory, and AMS-LaTeX manuscript preparation under human direction.
-
+  - method: manual
+    notes: Alexander S. Donahue directed the research scope, epistemic boundaries, verification gates,
+      and audit acceptance criteria, and bears sole responsibility for the published artifact.
+  - method: agent
+    models:
+    - Gemini (Antigravity)
+    framework: Antigravity
+    notes: Assisted with Lean 4.35.0 formalization, derivation of the companion-matrix realization of
+      the known lemniscate braid family (Bode et al. 2017; determinants in OEIS A004146) and of the dipole
+      frozen-string recurrence (sequence in OEIS A164394), multi-language Rust/Node/Python differential
+      engines, WebGL2 observatory, and AMS-LaTeX manuscript preparation under human direction.
 fidelity:
-  divergences: >-
-    Continuous-angle trigonometric evaluations (cos(2pk), sin(u)), floating-point finite-chain QR
-    eigenvalues, and 2D non-reciprocal PDE trajectories are verified differentially across Rust,
-    Node.js, and exact Python Fraction/Decimal scripts, while Lean 4.35.0 checks the exact
-    cleared-denominator integer, Gaussian-integer, Laurent, Burau, Temperley-Lieb, matrix and
-    recurrence statements with zero Mathlib. Several named results (2-band zero-knot obstruction,
-    zero discriminant winding, non-sliceness, trapezoidality of Alexander polynomials, Petermann
-    SNR, pseudo-Hermitian reality and metric impossibility, Theta(rho^(2L)) growth) are paper-level;
-    Lean checks only their arithmetic core.
-
+  divergences: Continuous-angle trigonometric evaluations (cos(2pk), sin(u)), floating-point finite-chain
+    QR eigenvalues, and 2D non-reciprocal PDE trajectories are verified differentially across Rust, Node.js,
+    and exact Python Fraction/Decimal scripts, while Lean 4.35.0 checks the exact cleared-denominator
+    integer, Gaussian-integer, Laurent, Burau, Temperley-Lieb, matrix and recurrence statements with zero
+    Mathlib. Several named results (2-band zero-knot obstruction, zero discriminant winding, non-sliceness,
+    trapezoidality of Alexander polynomials, Petermann SNR, pseudo-Hermitian reality and metric impossibility,
+    Theta(rho^(2L)) growth) are paper-level; Lean checks only their arithmetic core.
 review:
-  status: "self-assessed"
-  notes: >-
-    Not externally peer-reviewed. Machine-checked locally and in Ubuntu CI by six checker runs of
-    lake comparator --config comparator.json --paranoid (the Lean kernel in default and paranoid
-    modes, lean4lean, nanoda, con-leche, con-ron). An independent statement audit (2026-11-26) is
-    logged at https://github.com/0thernes/0thernes-research-archive/blob/main/docs/reviews/2026-11-26-statement-audit.md .
+  status: self-assessed
+  notes: Not externally peer-reviewed. Machine-checked locally and in Ubuntu CI by six checker runs of
+    lake comparator --config comparator.json --paranoid (the Lean kernel in default and paranoid modes,
+    lean4lean, nanoda, con-leche, con-ron). An independent statement audit (2026-11-26) is logged at https://github.com/0thernes/0thernes-research-archive/blob/main/docs/reviews/2026-11-26-statement-audit.md
+    .

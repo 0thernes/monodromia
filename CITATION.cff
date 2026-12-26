@@ -3,6 +3,7 @@ title: "MONODROMIA: Machine-Checked Non-Hermitian Spectral Knots, Higher-Order E
 message: "If you use this software, formal proof suite, or preprint, please cite it using the metadata below."
 type: software
 version: "1.0.0"
+doi: "10.5281/zenodo.24618620"
 date-released: "2026-11-25"
 license: Apache-2.0
 repository-code: "https://github.com/0thernes/monodromia"
